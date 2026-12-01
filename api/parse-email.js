@@ -120,6 +120,34 @@ Return ONLY the full URL or NONE.
   }
 }
 
+async function generateContentWithRetry(ai, options) {
+  const maxAttempts = 3;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await ai.models.generateContent(options);
+    } catch (error) {
+      const status = Number(
+        error.status || error.code || error.error?.code
+      );
+
+      const retryable = status === 429 || status === 503;
+
+      if (!retryable || attempt === maxAttempts) {
+        throw error;
+      }
+
+      const delayMs = 1000 * (2 ** (attempt - 1));
+
+      console.warn(
+        `Gemini returned ${status}. Retry ${attempt} of ${maxAttempts - 1} after ${delayMs}ms.`
+      );
+
+      await new Promise(resolve => setTimeout(resolve, delayMs));
+    }
+  }
+}
+
 function prepareStagingEvent(event) {
   const date = event.date || null;
 
@@ -159,6 +187,20 @@ export default async function handler(req, res) {
     if (req.method !== "POST") {
       return res.status(405).json({
         error: "Method not allowed"
+      });
+    }
+
+    // Only allow requests with our private ingestion secret.
+    const expectedSecret = process.env.EMAIL_INGEST_SECRET;
+    const suppliedSecret = req.headers["x-ingest-secret"];
+
+    if (
+      !expectedSecret ||
+      typeof suppliedSecret !== "string" ||
+      suppliedSecret !== expectedSecret
+    ) {
+      return res.status(401).json({
+        error: "Unauthorized"
       });
     }
 
@@ -468,7 +510,7 @@ EMAIL BODY:
 ${emailBody}
 `;
 
-    const response = await ai.models.generateContent({
+    const response = await generateContentWithRetry(ai, {
       model: "gemini-3.5-flash-lite",
       contents: prompt,
       config: {
@@ -536,7 +578,8 @@ ${emailBody}
         event.date
       ) {
         console.log("Searching for event URL:", event.title);
-        const result = await findOfficialEventUrl(ai, event);
+        //const result = await findOfficialEventUrl(ai, event);
+        const result = null;
         console.log("Event URL search result:", result);
 
         if (result) {
