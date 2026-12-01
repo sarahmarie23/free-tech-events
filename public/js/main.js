@@ -102,6 +102,16 @@ Promise.all([
   eventList.innerHTML = "<p>Unable to load events at this time. Please try again later.</p>";
 });
 
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
 // Gets called once for upcoming events and then again for past events
 function createAndAppendEventItem(event, hostsData, eventList) {
   const hostImages = (event.hosts || []).map((eventHost) => {
@@ -127,6 +137,15 @@ function createAndAppendEventItem(event, hostsData, eventList) {
   const formattedEndTime = parseTime(event["end-time"]);
   const formattedFood = event["food"] == "Yes" ? `✅` : `❌`;
 
+  // Display the event attendance format.
+  const formattedFormat =
+    event.format === "hybrid" ? "👥💻 Hybrid" :
+    event.format === "in_person" ? "👥 In person" :
+    "";
+
+  // Optional directions, such as a room number.
+  const locationDetails = event.locationDetails || "";
+
   const eventItem = document.createElement("li");
   eventItem.className = "event-card";
 
@@ -136,18 +155,39 @@ const locationName = typeof event.location === "string"
   : event.location?.displayName || "TBD";
 
   eventItem.innerHTML = `
-  <div class="host-images">
-  ${hostImages}
-  </div>
-  <div class="event-info">
-  <strong class="event-title">${event.title}</strong>
-  📅 ${formattedDate}<br> 
-  ⏰ ${formattedStartTime} - ${formattedEndTime}<br>
-  <span class="event-location">📍 <em>${locationName}</em></span>
-  🍕 Food: ${formattedFood} 
-  <a href="${event.link}" class="event-link" target="_blank">More Info</a>
+    <div class="host-images">
+      ${hostImages}
+    </div>
+
+    <div class="event-info">
+      <strong class="event-title">${escapeHtml(event.title)}</strong>
+
+      ${formattedFormat ? `
+        <div class="event-format">${formattedFormat}</div>
+      ` : ""}
+
+      <div>📅 ${formattedDate}</div>
+      <div>⏰ ${formattedStartTime} - ${formattedEndTime}</div>
+
+      <div class="event-location">
+        📍 <em>${escapeHtml(locationName)}</em>
+      </div>
+
+      ${locationDetails ? `
+        <div class="location-details">
+          ${escapeHtml(locationDetails)}
+        </div>
+      ` : ""}
+
+      <div>🍕 Food: ${formattedFood}</div>
+
+      <a href="${event.link}" class="event-link"
+        target="_blank" rel="noopener noreferrer">
+        More Info
+      </a>
     </div>
   `;
+
 
   eventList.appendChild(eventItem);
 }

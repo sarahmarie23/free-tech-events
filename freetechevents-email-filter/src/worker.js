@@ -9,7 +9,7 @@ export default {
     // First-pass spam and relevance screening
     function screenEmail(subject, emailBody) {
       const subjectText = subject.toLowerCase();
-      const bodyText = rawEmail.toLowerCase();
+      const bodyText = emailBody.toLowerCase();
 
       // Prevent excessively large messages from
       // consuming unnecessary processing resources.

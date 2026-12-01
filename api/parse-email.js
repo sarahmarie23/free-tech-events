@@ -50,6 +50,110 @@ function normalizeEventUrl(value) {
   }
 }
 
+async function findOfficialEventUrl(ai, event) {
+  if (event.registrationUrl) {
+    return null;
+  }
+
+  const prompt = `
+Find the official registration page for this technology event.
+
+Event: ${event.title}
+Date: ${event.date}
+City: ${event.city}, ${event.region}
+Organizers: ${(event.hosts || []).join(", ")}
+Venue: ${event.locationName || "Unknown"}
+
+Search the web for the event's official page.
+
+Rules:
+- Prefer the organizer's official event page.
+- A Meetup or Luma page is acceptable if it is the actual
+  registration destination.
+- Do not return email tracking links.
+- The page must match the event name and date.
+- Do not invent a URL.
+- If uncertain, respond with NONE.
+
+Return ONLY the full URL or NONE.
+`;
+
+  try {
+    const response = await ai.models.generateContent({
+      model: "gemini-3.5-flash-lite",
+      contents: prompt,
+      config: {
+        tools: [{ googleSearch: {} }]
+      }
+    });
+
+    const candidate = response.text?.trim() || "";
+
+    if (candidate === "NONE") {
+      return null;
+    }
+
+    const url = normalizeEventUrl(candidate);
+
+    if (!url) {
+      return null;
+    }
+
+    return {
+      url,
+      searchQueries:
+        response.candidates?.[0]?.groundingMetadata
+          ?.webSearchQueries || [],
+      groundingSources:
+        response.candidates?.[0]?.groundingMetadata
+          ?.groundingChunks
+          ?.filter(chunk => chunk.web?.uri)
+          .map(chunk => ({
+            title: chunk.web.title || "",
+            url: chunk.web.uri
+          })) || []
+    };
+
+  } catch (error) {
+    console.error("Event URL search failed:", error.message);
+    return null;
+  }
+}
+
+function prepareStagingEvent(event) {
+  const date = event.date || null;
+
+  return {
+    ...event,
+
+    // Existing admin page expects these field names.
+    "start-time": date && event.startTime
+      ? `${date}T${event.startTime}`
+      : null,
+
+    "end-time": date && event.endTime
+      ? `${date}T${event.endTime}`
+      : null,
+
+    // Use the venue name for existing location matching.
+    location:
+      event.locationName ||
+      (event.city ? `${event.city}, TBD` : "TBD"),
+
+    // Preserve organizer names for host matching.
+    hosts: Array.isArray(event.hosts)
+      ? event.hosts
+      : [],
+
+    food: event.food || "Unspecified",
+
+    // Keep extraction results available for review.
+    eligibility: event.eligibility,
+    eligibilityReasons: event.eligibilityReasons || [],
+    missingInformation: event.missingInformation || []
+  };
+}
+
 export default async function handler(req, res) {
   try {
     if (req.method !== "POST") {
@@ -423,6 +527,28 @@ ${emailBody}
             .filter(Boolean)
         )
       ];
+
+      // Search for an official event page when no usable link exists.
+      if (
+        !event.registrationUrl &&
+        event.eligibility !== "ineligible" &&
+        event.title &&
+        event.date
+      ) {
+        console.log("Searching for event URL:", event.title);
+        const result = await findOfficialEventUrl(ai, event);
+        console.log("Event URL search result:", result);
+
+        if (result) {
+          event.suggestedRegistrationUrl = result.url;
+
+          event.urlSearch = {
+            status: "candidate_needs_verification",
+            searchQueries: result.searchQueries,
+            sources: result.groundingSources
+          };
+        }
+      }
     }
 
     // Report results without saving anything.
@@ -442,7 +568,14 @@ ${emailBody}
     return res.status(200).json({
       success: true,
       summary,
-      events: extracted.events
+      events: extracted.events,
+
+      stagingPreview: extracted.events
+        .filter(event =>
+          event.eligibility === "eligible" ||
+          event.eligibility === "needs_review"
+        )
+        .map(prepareStagingEvent)
     });
 
   } catch (error) {

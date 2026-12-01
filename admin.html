@@ -43,6 +43,24 @@
 
     <hr style="border: 0; border-top: 1px solid #e0e0e0; margin-bottom: 20px;">
 
+    <div class="card">
+      <h3>Import Event</h3>
+      <p>Paste an event JSON object to add it to the review queue.</p>
+
+      <textarea
+        id="event-import-json"
+        rows="8"
+        style="width:100%; box-sizing:border-box;"
+        placeholder="Paste stagingPreview event JSON here"
+      ></textarea>
+
+      <button id="import-event-btn" class="btn btn-approve">
+        Add to Review Queue
+      </button>
+
+      <p id="import-event-status" role="status"></p>
+    </div>
+
     <div id="staging-list">Loading pending events...</div>
   </div>
 
@@ -76,6 +94,50 @@
     const googleBtn = document.getElementById("google-signin-btn");
     const loginError = document.getElementById("login-error");
     const stagingList = document.getElementById("staging-list");
+
+    const importBtn = document.getElementById("import-event-btn");
+    const importStatus = document.getElementById("import-event-status");
+    const importTextarea = document.getElementById("event-import-json");
+
+    importBtn.addEventListener("click", async () => {
+      importBtn.disabled = true;
+      importStatus.textContent = "Importing event...";
+
+      try {
+        const user = auth.currentUser;
+
+        if (!user || adminDashboard.classList.contains("hidden")) {
+          throw new Error("Administrator access required.");
+        }
+
+        const event = JSON.parse(importTextarea.value);
+
+        if (
+          !event ||
+          Array.isArray(event) ||
+          typeof event !== "object" ||
+          !event.title ||
+          !event["start-time"] ||
+          !Array.isArray(event.hosts) ||
+          typeof event.location !== "string"
+        ) {
+          throw new Error("Invalid staging event data.");
+        }
+
+        await addDoc(collection(db, "staging_events"), event);
+
+        importStatus.textContent = "Event added to review queue!";
+        importTextarea.value = "";
+
+        await loadStagedEvents();
+
+      } catch (error) {
+        importStatus.textContent = "Import failed: " + error.message;
+        console.error(error);
+      } finally {
+        importBtn.disabled = false;
+      }
+    });
 
     // AUTHENTICATION STATE OBSERVER
 
@@ -159,22 +221,35 @@ onAuthStateChanged(auth, async (user) => {
       const snapshot = await getDocs(collection(db, "hosts"));
       const searchName = normalizeName(extractedName);
 
-      for (const hostDoc of snapshot.docs) {
-        const host = hostDoc.data();
+      // Remove a trailing acronym, e.g. "(BDB)".
+      const withoutAcronym = extractedName.replace(
+        /\s*\([A-Za-z]{2,8}\)\s*$/,
+        ""
+      );
 
-        const knownNames = [
-          host.name,
-          ...(host.aliases || [])
-        ];
+      const fallbackName = normalizeName(withoutAcronym);
 
-        if (knownNames.some(name =>
-          normalizeName(name) === searchName
-        )) {
-          return {
-            id: hostDoc.id,
-            ...host
-          };
-        }
+      const hosts = snapshot.docs.map(hostDoc => ({
+        id: hostDoc.id,
+        ...hostDoc.data()
+      }));
+
+      // Prefer an exact match, including existing aliases.
+      const exactMatch = hosts.find(host =>
+        [host.name, ...(host.aliases || [])].some(
+          name => normalizeName(name) === searchName
+        )
+      );
+
+      if (exactMatch) return exactMatch;
+
+      // Fall back to the name without its abbreviation.
+      if (fallbackName !== searchName) {
+        return hosts.find(host =>
+          [host.name, ...(host.aliases || [])].some(
+            name => normalizeName(name) === fallbackName
+          )
+        ) || null;
       }
 
       return null;
@@ -234,6 +309,36 @@ onAuthStateChanged(auth, async (user) => {
       return resolvedHosts;
     }
 
+    function formatEventDateTime(start, end) {
+      if (!start) return "Date not specified";
+
+      const startDate = new Date(start);
+      const endDate = end ? new Date(end) : null;
+
+      if (Number.isNaN(startDate.getTime())) return start;
+
+      const dateOptions = {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      };
+
+      const timeOptions = {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+      };
+
+      const date = startDate.toLocaleDateString("en-US", dateOptions);
+      const startTime = startDate.toLocaleTimeString("en-US", timeOptions);
+      const endTime = endDate && !Number.isNaN(endDate.getTime())
+        ? endDate.toLocaleTimeString("en-US", timeOptions)
+        : null;
+
+      return `${date} · ${startTime}${endTime ? `–${endTime}` : ""}`;
+    }
+
     // FETCH & RENDER STAGED EVENTS FROM FIRESTORE
     async function loadStagedEvents() {
       stagingList.innerHTML = "<p>Fetching pending events...</p>";
@@ -272,7 +377,9 @@ onAuthStateChanged(auth, async (user) => {
           card.dataset.eventId = id;
           card.innerHTML = `
             <h3 style="margin-top:0;">${item.title || "Untitled Event"}</h3>
-            <p>📅 <strong>Date/Time:</strong> ${item["start-time"] || "N/A"} to ${item["end-time"] || "N/A"}</p>
+            <p>📅 <strong>Date/Time:</strong>
+              ${formatEventDateTime(item["start-time"], item["end-time"])}
+            </p>
 
 <div class="location-review-row"
      data-extracted-name="${item.location || ""}">
@@ -317,6 +424,10 @@ onAuthStateChanged(auth, async (user) => {
               placeholder="Street address, city, state, ZIP"
             >
           </label>
+          <a href="#" class="verify-location-map"
+            style="display:inline-block; margin-top:8px;">
+            📍 Verify on Google Maps
+          </a>
         </div>
       ` : ""}
 
@@ -369,6 +480,35 @@ onAuthStateChanged(auth, async (user) => {
               <button class="btn btn-reject" onclick="rejectEvent('${id}', '${(item.title || "").replace(/'/g, "\\'")}')">Reject</button>
             </div>
           `;
+
+          // Prefill the address if Gemini extracted one.
+          const addressInput = card.querySelector(".new-location-address");
+
+          if (addressInput && item.address) {
+            addressInput.value = item.address;
+          } 
+
+          const mapsLink = card.querySelector(".verify-location-map");
+
+          if (mapsLink && addressInput) {
+            mapsLink.addEventListener("click", (e) => {
+              e.preventDefault();
+
+              const address = addressInput.value.trim();
+
+              if (!address) {
+                alert("Enter an address first.");
+                return;
+              }
+
+              const mapsUrl =
+                "https://www.google.com/maps/search/?api=1&query=" +
+                encodeURIComponent(address);
+
+              window.open(mapsUrl, "_blank", "noopener,noreferrer");
+            });
+          }
+
           stagingList.appendChild(card);
 
           // Handle creating a new host

@@ -1,0 +1,86 @@
+[
+    {
+        "name": "GDG",
+        "image": "public/images/gdg.png"
+    },
+    {
+        "name": "ODSC",
+        "image": "public/images/odsc.jpg"
+    },
+    {
+        "name": "Seattle Code and Coffee",
+        "image": "public/images/code_and_coffee_square.png"
+    },
+    {
+        "name": "Open Source for AI",
+        "image": "public/images/osfai.png"
+    },
+    {
+        "name": "AI Camp Seattle",
+        "image": "public/images/aicamp.png"
+    },
+    {
+        "name": "Seattle AI Society",
+        "image": "public/images/seattle_ai_society.jpg"
+    },
+    {
+        "name": "Microsoft Reactor Redmond",
+        "image": "public/images/microsoft_reactor_redmond.jpg"   
+    },
+    {
+        "name": "Seattle Spark+AI Meetup",
+        "image": "public/images/seattle_spark_meetup.jpg"
+    },
+    {
+        "name": "Seattle Data, AI & Security",
+        "image": "public/images/seattle_data_ai_security.jpg"
+    },
+    {
+        "name": "Big Data Bellevue",
+        "image": "public/images/big_data_bellevue.jpg"
+    },
+    {
+        "name": "SeattleJS",
+        "image":"public/images/seattle-js.jpg"
+    },
+    {
+        "name": "Seattle's 9Zero Climate Innovation Hub",
+        "image": "public/images/9zero.jpg"
+    },
+    {
+        "name": "ProductTank Seattle",
+        "image": "public/images/producttank-seattle.jpg"
+    },
+    {
+        "name": "Docker",
+        "image": "public/images/docker.png"
+    },
+    {
+        "name": "AI Northwest",
+        "image": "public/images/ainw.png"
+    },
+    {
+        "name": "NVIDIA",
+        "image": "public/images/nvidia.png"
+    },
+    {
+        "name": "Arize AI",
+        "image": "public/images/arizeai.png"
+    },
+    {
+        "name": "AWS User Group Seattle",
+        "image": "public/images/awsugs.png"
+    },
+    {
+        "name": "Agentic + AI Observability",
+        "image": "public/images/agenticaiobs.png"
+    },
+    {
+        "name": "MotherDuck",
+        "image": "public/images/motherduck.png"
+    },
+    {
+        "name": "She Ships SaaS",
+        "image": "public/images/sheshipssaas.png"
+    }
+]

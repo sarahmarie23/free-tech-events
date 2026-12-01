@@ -1,0 +1,1212 @@
+[
+  {
+    "title": "DevFest Seattle 2024",
+    "start-time": "2024-11-16T09:00:00-08:00",
+    "end-time": "2024-11-16T15:00:00-08:00",
+    "location": "UW Seattle",
+    "hosts": [
+      "GDG"
+    ],
+    "food": "Yes",
+    "link": "https://gdg.community.dev/events/details/google-gdg-seattle-presents-devfest-seattle-2024/"
+  },
+  {
+    "title": "ODSC & Google Cloud AI Meetup",
+    "start-time": "2024-12-04T18:00:00-08:00",
+    "end-time": "2024-12-04T20:00:00-08:00",
+    "location": "The Cafe Event Space at SURF Incubator. 999 3rd Avenue, Suite 700, Seattle, WA 98104",
+    "hosts": [
+      "ODSC"
+    ],
+    "food": "Yes",
+    "link": "https://lu.ma/ah7dmyox?tk=X7BgGf"
+  },
+  {
+    "title": "Seattle Code & Coffee @ Capital One Café",
+    "start-time": "2024-12-14T12:00:00-08:00",
+    "end-time": "2024-12-14T15:00:00-08:00",
+    "location": "Capital One Café 333 Westlake Ave N · Seattle, WA",
+    "hosts": [
+      "Seattle Code and Coffee"
+    ],
+    "food": "No",
+    "link": "https://www.meetup.com/seattle-code-and-coffee/events/304644763/?eventOrigin=group_upcoming_events"
+  },
+  {
+    "title": "AI Meetup for Iceberg Streaming Analytics",
+    "start-time": "2024-11-21T17:30:00-08:00",
+    "end-time": "2024-11-21T20:30:00-08:00",
+    "location": "MotherDuck 2811 Fairview Ave · Seattle, WA",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/aittg-seattle/events/304465107/?eventOrigin=group_upcoming_events"
+  },
+  {
+    "title": "LLMs and Unstructured Data",
+    "start-time": "2024-12-11T17:00:00.000-08:00",
+    "end-time": "2024-12-11T20:00:00.000-08:00",
+    "location": "Microsoft Reactor Redmond 3709 157th Ave NE, Redmond, WA 98052",
+    "hosts": [
+      "Open Source for AI"
+    ],
+    "food": "No",
+    "link": "https://lu.ma/sqze3ejt?lm_api_id=cal-8zLyKMgaKTvonbT&lm_medium=newsletter&lm_source=calendar"
+  },
+  {
+    "title": "Open Source AI Hackathon #12 - AI Agents",
+    "start-time": "2024-12-14T09:00:00.000-08:00",
+    "end-time": "2024-12-14T18:00:00.000-08:00",
+    "location": "Microsoft Reactor Redmond 3709 157th Ave NE, Redmond, WA 98052",
+    "hosts": [
+      "Open Source for AI"
+    ],
+    "food": "Yes",
+    "link": "https://lu.ma/uqxvkjmm?lm_api_id=cal-8zLyKMgaKTvonbT&lm_medium=newsletter&lm_source=calendar"
+  },
+  {
+    "title": "AI/Tech Coffee Social",
+    "start-time": "2024-11-30T10:00:00.000-08:00",
+    "end-time": "2024-11-30T12:00:00.000-08:00",
+    "location": "The Station 3000 S Alaska St Suite B · Seattle, WA",
+    "hosts": [
+      "Seattle AI Society"
+    ],
+    "food": "No",
+    "link": "https://www.meetup.com/ai-society/events/304347218/?eventOrigin=group_events_list"
+  },
+  {
+    "title": "Trust Topology: Navigating AI Boundaries",
+    "start-time": "2024-12-05T18:00:00.000-08:00",
+    "end-time": "2024-12-05T20:00:00.000-08:00",
+    "location": "Walton Lofts 75 Vine St · Seattle, WA",
+    "hosts": [
+      "Seattle AI Society"
+    ],
+    "food": "No",
+    "link": "https://www.meetup.com/ai-society/events/304348443/?eventOrigin=group_events_list"
+  },
+  {
+    "title": "Welcome to .NET 9! .NET Conf 2024 Recap",
+    "start-time": "2024-12-03T17:30:00.000-08:00",
+    "end-time": "2024-12-03T19:30:00.000-08:00",
+    "location": "Microsoft Reactor Redmond 3709 157th Avenue NE · Redmond, WA",
+    "hosts": [
+      "Microsoft Reactor Redmond"
+    ],
+    "food": "No",
+    "link": "https://www.meetup.com/microsoft-reactor-redmond/events/303905731/?eventOrigin=group_events_list"
+  },
+  {
+    "title": "AI Meetup (December) for AI, GenAI and LLMs",
+    "start-time": "2024-12-11T17:00:00.000-08:00",
+    "end-time": "2024-12-11T20:00:00.000-08:00",
+    "location": "GitHub Bellevue 10900 NE 4th St Floor 21 · Bellevue, WA",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/aittg-seattle/events/304783604?response=3&action=rsvp&utm_medium=email&utm_source=braze_canvas&utm_campaign=mmrk_alleng_event_announcement_prod_v7_en&utm_term=promo&utm_content=lp_meetup"
+  },
+  {
+    "title": "🎊Christmas Party ☃️🎅🎄 An Open Source Event!🎉",
+    "start-time": "2024-12-04T18:00:00.000-08:00",
+    "end-time": "2024-12-04T21:00:00.000-08:00",
+    "location": "Databricks Bellevue 500 108th Ave NE, 18th Floor · Bellevue, WA",
+    "hosts": [
+      "Seattle Spark+AI Meetup"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-spark-meetup/events/298581114/?utm_medium=referral&utm_campaign=share-btn_savedevents_share_modal&utm_source=link"
+  },
+  {
+    "title": "In-Person Networking Mixer",
+    "start-time": "2024-12-10T17:00:00.000-08:00",
+    "end-time": "2024-12-10T20:00:00.000-08:00",
+    "location": "Microsoft Reactor Redmond 3709 157th Ave NE, Redmond, WA 98052",
+    "hosts": [
+      "Seattle Data, AI & Security"
+    ],
+    "food": "Yes",
+    "link": "https://lu.ma/wqk106dq"
+  },
+  {
+    "title": "AI/Tech Coffee Social",
+    "start-time": "2024-12-14T10:00:00.000-08:00",
+    "end-time": "2024-12-14T12:00:00.000-08:00",
+    "location": "Armistice Coffee 6717 Roosevelt Way Northeast, Suite 101 · Seattle, WA",
+    "hosts": [
+      "Seattle AI Society"
+    ],
+    "food": "No",
+    "link": "https://www.meetup.com/ai-society/events/304348463/?utm_medium=referral&utm_campaign=share-btn_savedevents_share_modal&utm_source=link"
+  },
+  {
+    "title": "Tech Talks: Amplifying Inclusion in Every Byte Powered by A.L.A. Equity",
+    "start-time": "2024-12-06T13:00:00.000-08:00",
+    "end-time": "2024-12-06T18:00:00.000-08:00",
+    "location": "Microsoft Reactor Redmond 3709 157th Avenue NE · Redmond, WA 98052",
+    "hosts": [
+      "Microsoft Reactor Redmond"
+    ],
+    "food": "No",
+    "link": "https://www.meetup.com/microsoft-reactor-redmond/events/304888977/?utm_medium=referral&utm_campaign=share-btn_savedevents_share_modal&utm_source=link"
+  },
+  {
+    "title": "AI: Industry Perspectives",
+    "start-time": "2025-01-29T16:30:00.000-08:00",
+    "end-time": "2025-01-29T20:00:00.000-08:00",
+    "location": "Microsoft Reactor Redmond 3709 157th Avenue NE · Redmond, WA 98052",
+    "hosts": [
+      "Seattle Data, AI & Security"
+    ],
+    "food": "Yes",
+    "link": "https://lu.ma/uatc86us"
+  },
+  {
+    "title": "💜 From R to Python to R 💜 - Stories, Code, Games & Connection 🎊",
+    "start-time": "2025-01-14T18:00:00.000-08:00",
+    "end-time": "2025-01-14T20:00:00.000-08:00",
+    "location": "Microsoft Reactor Redmond 3709 157th Avenue NE · Redmond, WA 98052",
+    "hosts": [
+      "Microsoft Reactor Redmond"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/microsoft-reactor-redmond/events/304510748/?utm_medium=referral&utm_campaign=share-btn_savedevents_share_modal&utm_source=link"
+  },
+  {
+    "title": "Apache Gluten: Accelerating SparkSQL with Spark on Velox",
+    "start-time": "2025-01-16T18:30:00.000-08:00",
+    "end-time": "2025-01-16T19:30:00.000-08:00",
+    "location": "Microsoft Reactor Redmond 3709 157th Avenue NE · Redmond, WA 98052",
+    "hosts": [
+      "Big Data Bellevue"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/big-data-bellevue-bdb/events/304677912/?utm_medium=referral&utm_campaign=share-btn_savedevents_share_modal&utm_source=link"
+  },
+  {
+    "title": "Text-to-SQL Mini Summit with Waii.ai",
+    "start-time": "2025-01-23T17:30:00.000-08:00",
+    "end-time": "2025-01-23T20:00:00.000-08:00",
+    "location": "Microsoft Reactor Redmond 3709 157th Avenue NE · Redmond, WA 98052",
+    "hosts": [
+      "Microsoft Reactor Redmond"
+    ],
+    "food": "No",
+    "link": "https://www.meetup.com/microsoft-reactor-redmond/events/304958660/?utm_medium=referral&utm_campaign=share-btn_savedevents_share_modal&utm_source=link"
+  },
+  {
+    "title": "AI meetup (Seattle): AI, LLMs, and ML",
+    "start-time": "2025-01-22T17:00:00.000-08:00",
+    "end-time": "2025-01-22T20:00:00.000-08:00",
+    "location": "Github 10900 NE 4th St, Floor 21, Bellevue, WA 98004",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025012217"
+  },
+  {
+    "title": "Innovate QA: Scaling Software Quality: Strategies for a Seamless Transformation",
+    "start-time": "2025-01-16T16:30:00.000-08:00",
+    "end-time": "2025-01-16T19:00:00.000-08:00",
+    "location": "Microsoft Reactor Redmond 3709 157th Avenue NE · Redmond, WA",
+    "hosts": [
+      "Microsoft Reactor Redmond"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/microsoft-reactor-redmond/events/305522193/"
+  },
+  {
+    "title": "Grafana Unified Observability",
+    "start-time": "2025-01-24T10:00:00.000-08:00",
+    "end-time": "2025-01-24T12:00:00.000-08:00",
+    "location": "Microsoft Reactor Redmond 3709 157th Avenue NE · Redmond, WA",
+    "hosts": [
+      "Microsoft Reactor Redmond"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/microsoft-reactor-redmond/events/305522809/"
+  },
+  {
+    "title": "Oracle AI meetup (Seattle): Bring AI to Your Data",
+    "start-time": "2025-02-19T17:00:00.000-08:00",
+    "end-time": "2025-02-19T20:30:00.000-08:00",
+    "location": "Russell Investments Center 1301 2nd Avenue · Seattle, WA",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025021917"
+  },
+  {
+    "title": "Oracle AI meetup (Seattle): Bring AI to Your Data",
+    "start-time": "2025-02-20T17:00:00.000-08:00",
+    "end-time": "2025-02-20T20:30:00.000-08:00",
+    "location": "Russell Investments Center 1301 2nd Avenue · Seattle, WA",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025021917"
+  },
+  {
+    "title": "Hands-on Workshop: Build a GenAI App in a Day with DataStax and Microsoft",
+    "start-time": "2025-01-28T09:00:00.000-08:00",
+    "end-time": "2025-01-28T15:00:00.000-08:00",
+    "location": "Microsoft Reactor Redmond 3709 157th Avenue NE · Redmond, WA",
+    "hosts": [
+      "Microsoft Reactor Redmond"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/microsoft-reactor-redmond/events/305461724/"
+  },
+  {
+    "title": "👩‍💻 Women's Day Celebration 👩🏽‍🔧🎊🚀 Women In Tech Party! 🌸🌷",
+    "start-time": "2025-03-13T18:00:00.000-07:00",
+    "end-time": "2025-03-13T21:00:00.000-07:00",
+    "location": "Databricks Bellevue 500 108th Ave NE, 18th Floor · Bellevue, WA",
+    "hosts": [
+      "Seattle Spark+AI Meetup"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-spark-meetup/events/305395752/"
+  },
+  {
+    "title": "🔐💕 Data ♥️ you - Keeping OSS Secure",
+    "start-time": "2025-02-20T18:00:00.000-08:00",
+    "end-time": "2025-02-20T21:00:00.000-08:00",
+    "location": "Databricks Bellevue 500 108th Ave NE, 18th Floor · Bellevue, WA",
+    "hosts": [
+      "Seattle Spark+AI Meetup"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-spark-meetup/events/305395671/"
+  },
+  {
+    "title": "👩‍🚀🦾🧑🏽‍💻👩🏻‍🦽👨‍🦯 Tech For Good ♥️",
+    "start-time": "2025-01-23T18:00:00.000-08:00",
+    "end-time": "2025-01-23T21:00:00.000-08:00",
+    "location": "Databricks Bellevue 500 108th Ave NE, 18th Floor · Bellevue, WA",
+    "hosts": [
+      "Seattle Spark+AI Meetup"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-spark-meetup/events/305395577/"
+  },
+  {
+    "title": "Discover How AI Redefines Expectations Responsibly",
+    "start-time": "2025-03-18T16:30:00.000-07:00",
+    "end-time": "2025-03-18T20:00:00.000-07:00",
+    "location": "Microsoft Reactor Redmond 3709 157th Ave NE · Redmond, WA",
+    "hosts": [
+      "Seattle Data, AI & Security"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/big-data-ai-seattle/events/305715200/"
+  },
+  {
+    "title": "The Confidence Edge for Your Tech Career: 3 Strategies You Can Use Today",
+    "start-time": "2025-01-30T15:30:00.000-08:00",
+    "end-time": "2025-01-30T17:30:00.000-08:00",
+    "location": "Northeastern University, 225 Terry Avenue North · Seattle WA 98109 ",
+    "hosts": [
+      "GDG"
+    ],
+    "food": "No",
+    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-northeastern-university-seattle-seattle-united-states-presents-the-confidence-edge-for-your-tech-career-3-strategies-you-can-use-today/"
+  },
+  {
+    "title": "SeattleJS: Web Tech Talks - February",
+    "start-time": "2025-02-12T17:30:00.000-08:00",
+    "end-time": "2025-02-12T20:00:00.000-08:00",
+    "location": "Just The Tap 90 Blanchard St · Seattle, WA 98121",
+    "hosts": [
+      "SeattleJS"
+    ],
+    "food": "No",
+    "link": "https://lu.ma/ri1v2s92"
+  },
+  {
+    "title": "Code Katas with Seattle JS Hackers",
+    "start-time": "2025-02-18T17:30:00.000-08:00",
+    "end-time": "2025-02-18T20:00:00.000-08:00",
+    "location": "AWS Skills Center Seattle · 1915 Terry Ave, Seattle, WA 98101",
+    "hosts": [
+      "SeattleJS"
+    ],
+    "food": "Yes",
+    "link": "https://lu.ma/nu11waw2"
+  },
+  {
+    "title": "Code Katas with Seattle JS Hackers",
+    "start-time": "2025-03-18T17:30:00.000-07:00",
+    "end-time": "2025-03-18T20:00:00.000-07:00",
+    "location": "AWS Skills Center Seattle · 1915 Terry Ave, Seattle, WA 98101",
+    "hosts": [
+      "SeattleJS"
+    ],
+    "food": "Yes",
+    "link": "https://lu.ma/1plfszd4"
+  },
+  {
+    "title": "SeattleJS: Web Tech Talks - March",
+    "start-time": "2025-03-12T17:30:00.000-07:00",
+    "end-time": "2025-03-12T20:00:00.000-07:00",
+    "location": "Just The Tap 90 Blanchard St · Seattle, WA 98121",
+    "hosts": [
+      "SeattleJS"
+    ],
+    "food": "No",
+    "link": "https://lu.ma/m6wyho3t"
+  },
+  {
+    "title": "Seattle Code and Coffee @ Capital One Café",
+    "start-time": "2025-02-08T12:00:00.000-08:00",
+    "end-time": "2025-02-08T15:00:00.000-08:00",
+    "location": "Capital One Café 333 Westlake Ave N · Seattle, WA",
+    "hosts": [
+      "Seattle Code and Coffee"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-code-and-coffee/events/305712065/"
+  },
+  {
+    "title": "Open Source AI Hackathon #14 - AI Agents",
+    "start-time": "2025-02-22T09:00:00.000-08:00",
+    "end-time": "2025-02-22T18:00:00.000-08:00",
+    "location": "Microsoft Reactor Redmond 3709 157th Avenue NE · Redmond, WA",
+    "hosts": [
+      "Open Source for AI"
+    ],
+    "food": "Yes",
+    "link": "https://lu.ma/0csh7daf?lm_&lm_api_id=cal-8zLyKMgaKTvonbT"
+  },
+  {
+    "title": "Let's Talk Disability Global Presents: Climate Change Makers: Neurodivergent Minds Shaping a Sustainable Future!",
+    "start-time": "2025-02-20T17:30:00.000-08:00",
+    "end-time": "2025-02-20T19:30:00.000-08:00",
+    "location": "9Zero Climate Innovation Hub 1215 4th Ave 15th Floor · Seattle, WA 98101",
+    "hosts": [
+      "Seattle's 9Zero Climate Innovation Hub"
+    ],
+    "food": "No",
+    "link": "https://lu.ma/wvf5msft"
+  },
+  {
+    "title": "AI meetup (Seattle): AI, LLMs, and ML",
+    "start-time": "2025-02-25T17:00:00.000-08:00",
+    "end-time": "2025-02-25T20:00:00.000-08:00",
+    "location": "GitHub Bellevue 10900 NE 4th St Floor 21 · Bellevue, WA",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025022517"
+  },
+  {
+    "title": "Google AI Workshop (Seattle): Deep dive into Gemini",
+    "start-time": "2025-03-26T17:00:00.000-07:00",
+    "end-time": "2025-03-26T20:00:00.000-07:00",
+    "location": "Fr. LeRoux Conference Center, Seattle University",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025031817"
+  },
+  {
+    "title": "AI meetup (Seattle): GenAI, LLMs, and Agent",
+    "start-time": "2025-04-01T17:00:00.000-07:00",
+    "end-time": "2025-04-01T20:00:00.000-07:00",
+    "location": "GitHub Bellevue",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025040117"
+  },
+  {
+    "title": "**🌟Special Event🌟** Databricks DevConnect + 'AMA' ♥️✨🚀",
+    "start-time": "2025-03-26T17:00:00.000-07:00",
+    "end-time": "2025-03-26T21:00:00.000-07:00",
+    "location": "Databricks Bellevue",
+    "hosts": [
+      "Seattle Spark+AI Meetup"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-spark-meetup/events/305745583/"
+  },
+  {
+    "title": "🚀🤠 The Database is the Heart of the Business 🌎♥️",
+    "start-time": "2025-04-03T18:00:00.000-07:00",
+    "end-time": "2025-04-03T21:00:00.000-07:00",
+    "location": "Databricks Bellevue",
+    "hosts": [
+      "Seattle Spark+AI Meetup"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-spark-meetup/events/305395770/"
+  },
+  {
+    "title": "May the --force be with you 👩‍🚀🤖🤺🥷🌎🌟🤠",
+    "start-time": "2025-05-08T18:00:00.000-07:00",
+    "end-time": "2025-05-08T21:00:00.000-07:00",
+    "location": "Databricks Bellevue",
+    "hosts": [
+      "Seattle Spark+AI Meetup"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-spark-meetup/events/305395782/"
+  },
+  {
+    "title": "A Tech Summer Party 🏖☀️Pride + Health & Healthcare 🦀😎",
+    "start-time": "2025-06-05T18:00:00.000-07:00",
+    "end-time": "2025-06-05T21:00:00.000-07:00",
+    "location": "Databricks Bellevue",
+    "hosts": [
+      "Seattle Spark+AI Meetup"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-spark-meetup/events/305395789/"
+  },
+  {
+    "title": "👾🎯🧩🕹🎮🎰 Gamers Party 🎲💕",
+    "start-time": "2025-07-31T18:00:00.000-07:00",
+    "end-time": "2025-07-31T21:00:00.000-07:00",
+    "location": "Databricks Bellevue",
+    "hosts": [
+      "Seattle Spark+AI Meetup"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-spark-meetup/events/305395793/"
+  },
+  {
+    "title": "🤖💌📬✍🏽🌎♥️🚀 Generative AI multi-series: AI Poetry",
+    "start-time": "2025-08-28T18:00:00.000-07:00",
+    "end-time": "2025-08-28T21:00:00.000-07:00",
+    "location": "Databricks Bellevue",
+    "hosts": [
+      "Seattle Spark+AI Meetup"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-spark-meetup/events/305395805/"
+  },
+  {
+    "title": "💕🌎 🖼👨‍🎨🤖🌟 Generative AI multi-series: AI Art",
+    "start-time": "2025-09-25T18:00:00.000-07:00",
+    "end-time": "2025-09-25T21:00:00.000-07:00",
+    "location": "Databricks Bellevue",
+    "hosts": [
+      "Seattle Spark+AI Meetup"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-spark-meetup/events/305395818/"
+  },
+  {
+    "title": "👻🎃🍬👾 Halloween Open Source Spooky Party 🦸‍♀️🎊🥳🦾🥷🦸‍♀️🤠",
+    "start-time": "2025-10-23T18:00:00.000-07:00",
+    "end-time": "2025-10-23T21:00:00.000-07:00",
+    "location": "Databricks Bellevue",
+    "hosts": [
+      "Seattle Spark+AI Meetup"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-spark-meetup/events/305395832/"
+  },
+  {
+    "title": "SREs & DevOps 🤠🚀Open Source Event 📊👩‍💻",
+    "start-time": "2025-11-13T18:00:00.000-08:00",
+    "end-time": "2025-11-13T21:00:00.000-08:00",
+    "location": "Databricks Bellevue",
+    "hosts": [
+      "Seattle Spark+AI Meetup"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-spark-meetup/events/305395844/"
+  },
+  {
+    "title": "Annual Christmas Party 🎅🎄🧑‍🎄 CEOs and Santa!",
+    "start-time": "2025-12-04T18:00:00.000-08:00",
+    "end-time": "2025-12-04T21:00:00.000-08:00",
+    "location": "Databricks Bellevue",
+    "hosts": [
+      "Seattle Spark+AI Meetup"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-spark-meetup/events/305395851/"
+  },
+  {
+    "title": "Seattle Code & Coffee @ Capital One Café",
+    "start-time": "2025-04-05T12:00:00.000-07:00",
+    "end-time": "2025-04-05T15:00:00.000-07:00",
+    "location": "Capital One Café",
+    "hosts": [
+      "Seattle Code and Coffee"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-code-and-coffee/events/306728644/"
+  },
+  {
+    "title": "HIMSS Student Summit",
+    "start-time": "2025-04-16T17:00:00.000-07:00",
+    "end-time": "2025-04-16T19:30:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Microsoft Reactor Redmond"
+    ],
+    "food": "No",
+    "link": "https://www.meetup.com/microsoft-reactor-redmond/events/307090819/"
+  },
+  {
+    "title": "AI Ignite Pitch Battle - Seattle",
+    "start-time": "2025-05-02T17:00:00.000-07:00",
+    "end-time": "2025-05-02T20:00:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025050217"
+  },
+  {
+    "title": "First Ever Microsoft Fabric Tour",
+    "start-time": "2025-05-31T09:00:00.000-07:00",
+    "end-time": "2025-05-31T18:00:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Seattle Data, AI & Security"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/big-data-ai-seattle/events/307055717"
+  },
+  {
+    "title": "Seattle Code & Coffee @ Capital One Café",
+    "start-time": "2025-04-12T12:00:00.000-07:00",
+    "end-time": "2025-04-12T15:00:00.000-07:00",
+    "location": "Capital One Café",
+    "hosts": [
+      "Seattle Code and Coffee"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-code-and-coffee/events/307004851"
+  },
+  {
+    "title": "Using Creative Frameworks to Solve Problems with Generative AI",
+    "start-time": "2025-05-08T17:00:00.000-07:00",
+    "end-time": "2025-05-08T20:00:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "ProductTank Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/producttank-seattle/events/306981579"
+  },
+  {
+    "title": "AI in Action: Mental Models for LLMs & AI-Powered Productivity Hacks",
+    "start-time": "2025-06-12T17:00:00.000-07:00",
+    "end-time": "2025-06-12T20:00:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "ProductTank Seattle"
+    ],
+    "food": "No",
+    "link": "https://www.meetup.com/producttank-seattle/events/306306318"
+  },
+  {
+    "title": "Open Source AI Hackathon #16 - AI Agents",
+    "start-time": "2025-04-19T09:00:00.000-07:00",
+    "end-time": "2025-04-19T18:00:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Open Source for AI"
+    ],
+    "food": "Yes",
+    "link": "https://lu.ma/ln0ps5rv"
+  },
+  {
+    "title": "Open Source AI Hackathon #17 - AI Agents",
+    "start-time": "2025-05-10T09:00:00.000-07:00",
+    "end-time": "2025-05-10T18:00:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Open Source for AI"
+    ],
+    "food": "Yes",
+    "link": "https://lu.ma/1gksk4p8"
+  },
+  {
+    "title": "Open Source AI Hackathon #17 - AI Agents",
+    "start-time": "2025-06-21T09:00:00.000-07:00",
+    "end-time": "2025-06-21T18:00:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Open Source for AI"
+    ],
+    "food": "Yes",
+    "link": "https://lu.ma/m5p440az"
+  },
+  {
+    "title": "SREday - Seattle/Redmond",
+    "start-time": "2025-04-14T09:00:00.000-07:00",
+    "end-time": "2025-04-14T17:00:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Microsoft Reactor Redmond"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/microsoft-reactor-redmond/events/306109844/"
+  },
+  {
+    "title": "Innovate QA: Plug-n-Play – Valet All Day",
+    "start-time": "2025-05-22T16:30:00.000-07:00",
+    "end-time": "2025-05-22T19:00:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Microsoft Reactor Redmond"
+    ],
+    "food": "No",
+    "link": "https://www.meetup.com/microsoft-reactor-redmond/events/307073265"
+  },
+  {
+    "title": "Big Data, from technology to business potential",
+    "start-time": "2025-04-17T18:30:00.000-07:00",
+    "end-time": "2025-04-17T19:30:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Big Data Bellevue"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/big-data-bellevue-bdb/events/306266148"
+  },
+  {
+    "title": "Big Data, from technology to business potential",
+    "start-time": "2025-05-15T18:30:00.000-07:00",
+    "end-time": "2025-05-15T19:30:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Big Data Bellevue"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/big-data-bellevue-bdb/events/bldfxsyhchbtb"
+  },
+  {
+    "title": "Big Data, from technology to business potential",
+    "start-time": "2025-06-19T18:30:00.000-07:00",
+    "end-time": "2025-06-19T19:30:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Big Data Bellevue"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/big-data-bellevue-bdb/events/bldfxsyhcjbzb"
+  },
+  {
+    "title": "Big Data, from technology to business potential",
+    "start-time": "2025-07-17T18:30:00.000-07:00",
+    "end-time": "2025-07-17T19:30:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Big Data Bellevue"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/big-data-bellevue-bdb/events/bldfxsyhckbwb"
+  },
+  {
+    "title": "Big Data, from technology to business potential",
+    "start-time": "2025-08-21T18:30:00.000-07:00",
+    "end-time": "2025-08-21T19:30:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Big Data Bellevue"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/big-data-bellevue-bdb/events/306623706"
+  },
+  {
+    "title": "Big Data, from technology to business potential",
+    "start-time": "2025-09-18T18:30:00.000-07:00",
+    "end-time": "2025-09-18T19:30:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Big Data Bellevue"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/big-data-bellevue-bdb/events/bldfxsyhcmbxb"
+  },
+  {
+    "title": "AI meetup (Seattle): GenAI, LLMs, and Agent",
+    "start-time": "2025-05-06T17:00:00.000-07:00",
+    "end-time": "2025-05-06T20:00:00.000-07:00",
+    "location": "GitHub Bellevue",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025050617"
+  },
+  {
+    "title": "Seattle Code & Coffee @ Capital One Café",
+    "start-time": "2025-05-10T12:00:00.000-07:00",
+    "end-time": "2025-05-10T15:00:00.000-07:00",
+    "location": "Capital One Café",
+    "hosts": [
+      "Seattle Code and Coffee"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-code-and-coffee/events/307315159"
+  },
+  {
+    "title": "Apache Iceberg™ Community Meetup 💙🧊🏔",
+    "start-time": "2025-05-06T16:30:00.000-07:00",
+    "end-time": "2025-05-06T19:30:00.000-07:00",
+    "location": "Databricks Bellevue",
+    "hosts": [
+      "Seattle Spark+AI Meetup"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-spark-meetup/events/307571172"
+  },
+  {
+    "title": "Docker’s MCP at MOPOP",
+    "start-time": "2025-05-19T19:00:00.000-07:00",
+    "end-time": "2025-05-19T22:00:00.000-07:00",
+    "location": "Museum of Pop Culture Seattle (MoPOP)",
+    "hosts": [
+      "Docker"
+    ],
+    "food": "Yes",
+    "link": "https://www.docker.com/c/mcp-at-mopop/"
+  },
+  {
+    "title": "MIND and TECH : Harnessing Technology and Embracing Wellness",
+    "start-time": "2025-06-17T16:30:00.000-07:00",
+    "end-time": "2025-06-17T20:00:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Seattle Data, AI & Security"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/big-data-ai-seattle/events/307533670"
+  },
+  {
+    "title": "Seattle Java User Group Meetup - May",
+    "start-time": "2025-05-22T18:00:00.000-07:00",
+    "end-time": "2025-05-22T20:00:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Microsoft Reactor Redmond"
+    ],
+    "food": "No",
+    "link": "https://www.meetup.com/microsoft-reactor-redmond/events/307567485/"
+  },
+  {
+    "title": "Seattle Code & Coffee @ Capital One Café",
+    "start-time": "2025-06-07T12:00:00.000-07:00",
+    "end-time": "2025-06-07T15:00:00.000-07:00",
+    "location": "Capital One Café",
+    "hosts": [
+      "Seattle Code and Coffee"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-code-and-coffee/events/307861673/"
+  },
+  {
+    "title": "AI Ignite Pitch Battle - Seattle",
+    "start-time": "2025-05-21T17:00:00.000-07:00",
+    "end-time": "2025-05-21T20:00:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025050217"
+  },
+  {
+    "title": "AI Meetup (June) for GenAI, LLMs and Agent",
+    "start-time": "2025-06-03T17:00:00.000-07:00",
+    "end-time": "2025-06-03T20:00:00.000-07:00",
+    "location": "GitHub Bellevue",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/aittg-seattle/events/307756608/"
+  },
+  {
+    "title": "AI Unleashed: From Digital Twins to Data Integrity – A Deep Dive into the Future",
+    "start-time": "2025-08-19T16:30:00.000-07:00",
+    "end-time": "2025-08-19T20:00:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Seattle Data, AI & Security"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/big-data-ai-seattle/events/307723845/"
+  },
+  {
+    "title": "AI with a Conscience: The Ethical Frontier and Battling Adversarial Attacks",
+    "start-time": "2025-07-15T16:30:00.000-07:00",
+    "end-time": "2025-07-15T20:00:00.000-07:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Seattle Data, AI & Security"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/big-data-ai-seattle/events/307723760/"
+  },
+  {
+    "title": "AI meetup (Seattle): GenAI, LLMs, and Agent",
+    "start-time": "2025-06-26T17:30:00.000-07:00",
+    "end-time": "2025-06-26T20:00:00.000-07:00",
+    "location": "Bullitt Center",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025062618"
+  },
+  {
+    "title": "AI meetup (Seattle) MCP for AI Agents",
+    "start-time": "2025-07-01T17:00:00.000-07:00",
+    "end-time": "2025-07-01T20:00:00.000-07:00",
+    "location": "GitHub Bellevue",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025070117"
+  },
+  {
+    "title": "AI Northwest: Coffee Social",
+    "start-time": "2025-10-04T09:00:00.000-07:00",
+    "end-time": "2025-10-04T11:00:00.000-07:00",
+    "location": "Armistice Coffee",
+    "hosts": [
+      "AI Northwest"
+    ],
+    "food": "No",
+    "link": "https://luma.com/quutsq5o"
+  },
+  {
+    "title": "AI Northwest: Coffee Social",
+    "start-time": "2025-12-06T09:00:00.000-08:00",
+    "end-time": "2025-12-06T11:00:00.000-08:00",
+    "location": "Armistice Coffee",
+    "hosts": [
+      "AI Northwest"
+    ],
+    "food": "No",
+    "link": "https://luma.com/sphqghl8"
+  },
+  {
+    "title": "AI Northwest: Happy Hour",
+    "start-time": "2025-11-07T17:30:00.000-08:00",
+    "end-time": "2025-11-07T19:30:00.000-08:00",
+    "location": "Ravenna Brewing Co",
+    "hosts": [
+      "AI Northwest"
+    ],
+    "food": "No",
+    "link": "https://luma.com/wzla1k1k"
+  },
+  {
+    "title": "Builders Hack Day Seattle with Microsoft Research and GitHub Copilot - Part 1",
+    "start-time": "2025-09-08T09:00:00.000-07:00",
+    "end-time": "2025-09-08T21:00:00.000-07:00",
+    "location": "GitHub Bellevue",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025090809"
+  },
+  {
+    "title": "Builders Hack Day Seattle with Microsoft Research and GitHub Copilot - Part 2",
+    "start-time": "2025-09-09T17:00:00.000-07:00",
+    "end-time": "2025-09-09T21:00:00.000-07:00",
+    "location": "GitHub Bellevue",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025090809"
+  },
+  {
+    "title": "AI meetup (Seattle): GenAI, LLMs, and Agent",
+    "start-time": "2025-09-11T17:00:00.000-07:00",
+    "end-time": "2025-09-11T20:00:00.000-07:00",
+    "location": "GitHub Bellevue",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025091117"
+  },
+  {
+    "title": "AI meetup (Seattle): GenAI, LLMs, and Agent",
+    "start-time": "2025-10-01T17:00:00.000-07:00",
+    "end-time": "2025-10-01T20:00:00.000-07:00",
+    "location": "GitHub Bellevue",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025100117"
+  },
+  {
+    "title": "AI bootcamp (Seattle) - Accelerate AI with Google Cloud",
+    "start-time": "2025-10-22T09:30:00.000-07:00",
+    "end-time": "2025-10-22T16:30:00.000-07:00",
+    "location": "Google Fremont",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025102210"
+  },
+  {
+    "title": "Seattle Code & Coffee @ Capital One Café",
+    "start-time": "2025-10-25T12:00:00.000-07:00",
+    "end-time": "2025-10-25T15:00:00.000-07:00",
+    "location": "Capital One Café",
+    "hosts": [
+      "Seattle Code and Coffee"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/seattle-code-and-coffee/events/311292806/"
+  },
+  {
+    "title": "Hackathon | Humans & AI | FREE | Oct 4 | In-Person | Bellevue City Hall",
+    "start-time": "2025-10-04T09:00:00.000-07:00",
+    "end-time": "2025-10-04T18:00:00.000-07:00",
+    "location": "Bellevue City Hall",
+    "hosts": [
+      "Seattle Data, AI & Security"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/big-data-ai-seattle/events/311049330/"
+  },
+  {
+    "title": "AI meetup (Seattle): GenAI, LLMs, and Agents",
+    "start-time": "2025-11-04T17:00:00.000-08:00",
+    "end-time": "2025-11-04T20:00:00.000-08:00",
+    "location": "GitHub Bellevue",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025110417"
+  },
+  {
+    "title": "DevFest Seattle 2025",
+    "start-time": "2025-11-18T08:00:00.000-08:00",
+    "end-time": "2025-11-18T17:00:00.000-08:00",
+    "location": "TBD",
+    "hosts": [
+      "GDG"
+    ],
+    "food": "Yes",
+    "link": "https://gdg.community.dev/events/details/google-gdg-seattle-presents-devfest-seattle-2025/"
+  },
+  {
+    "title": "Open Source AI Hackathon #22 - AI Agents",
+    "start-time": "2025-10-11T09:00:00.000-07:00",
+    "end-time": "2025-10-11T18:00:00.000-07:00",
+    "location": "UW CoMotion",
+    "hosts": [
+      "Open Source for AI"
+    ],
+    "food": "Yes",
+    "link": "https://luma.com/5fudx00r"
+  },
+  {
+    "title": "Vibe Code --> Production",
+    "start-time": "2025-10-22T17:00:00.000-07:00",
+    "end-time": "2025-10-22T21:00:00.000-07:00",
+    "location": "Edge Delta",
+    "hosts": [
+      "Open Source for AI"
+    ],
+    "food": "No",
+    "link": "https://luma.com/u6sxpqwm"
+  },
+  {
+    "title": "AI Hackathon - Build w/ Lovable",
+    "start-time": "2025-10-26T10:00:00.000-07:00",
+    "end-time": "2025-10-26T18:00:00.000-07:00",
+    "location": "Foundations",
+    "hosts": [
+      "Open Source for AI"
+    ],
+    "food": "No",
+    "link": "https://luma.com/6utwyfkz"
+  },
+  {
+    "title": "Vibe Code Hack Night - Bellevue w/ Modin",
+    "start-time": "2025-10-28T17:30:00.000-07:00",
+    "end-time": "2025-10-28T20:30:00.000-07:00",
+    "location": "Snowflake",
+    "hosts": [
+      "Open Source for AI"
+    ],
+    "food": "No",
+    "link": "https://luma.com/usaf34ae"
+  },
+  {
+    "title": "Open Source AI Hackathon #23 - AI Agents",
+    "start-time": "2025-11-15T09:00:00.000-08:00",
+    "end-time": "2025-11-15T18:00:00.000-08:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Open Source for AI"
+    ],
+    "food": "Yes",
+    "link": "https://luma.com/uvciivjz"
+  },
+  {
+    "title": "Open Source AI Hackathon #24 - AI Agents",
+    "start-time": "2025-12-13T09:00:00.000-08:00",
+    "end-time": "2025-12-13T18:00:00.000-08:00",
+    "location": "Microsoft Reactor Redmond",
+    "hosts": [
+      "Open Source for AI"
+    ],
+    "food": "Yes",
+    "link": "https://luma.com/b575c5xg"
+  },
+  {
+    "title": "Code Katas with Seattle JS Hackers",
+    "start-time": "2025-10-21T17:30:00.000-07:00",
+    "end-time": "2025-10-21T20:00:00.000-07:00",
+    "location": "AWS Skills Center - Kumo",
+    "hosts": [
+      "SeattleJS"
+    ],
+    "food": "Yes",
+    "link": "https://luma.com/kq0tk8rt"
+  },
+  {
+    "title": "Code Katas with Seattle JS Hackers",
+    "start-time": "2025-11-18T17:30:00.000-08:00",
+    "end-time": "2025-11-18T20:00:00.000-08:00",
+    "location": "AWS Skills Center - Kumo",
+    "hosts": [
+      "SeattleJS"
+    ],
+    "food": "Yes",
+    "link": "https://luma.com/19zuyon1"
+  },
+  {
+    "title": "Code Katas with Seattle JS Hackers",
+    "start-time": "2025-12-16T17:30:00.000-08:00",
+    "end-time": "2025-12-16T20:00:00.000-08:00",
+    "location": "AWS Skills Center - Kumo",
+    "hosts": [
+      "SeattleJS"
+    ],
+    "food": "Yes",
+    "link": "https://luma.com/55b10d5i"
+  },
+  {
+    "title": "AI meetup (Seattle): GenAI, LLMs, and Agents",
+    "start-time": "2025-12-09T17:00:00.000-08:00",
+    "end-time": "2025-12-09T20:00:00.000-08:00",
+    "location": "GitHub Bellevue",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025120917"
+  },
+  {
+    "title": "Agentic AI Builder Lab with Google (Seattle)",
+    "start-time": "2025-12-10T17:00:00.000-08:00",
+    "end-time": "2025-12-10T20:30:00.000-08:00",
+    "location": "Startup Hall / Condon Hall",
+    "hosts": [
+      "AI Camp Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.aicamp.ai/event/eventdetails/W2025121017"
+  },
+  {
+    "title": "NVIDIA Developer Meetup | Seattle Edition",
+    "start-time": "2026-03-31T18:00:00.000-07:00",
+    "end-time": "2026-03-31T21:00:00.000-07:00",
+    "location": "Sheraton Grand Seattle",
+    "hosts": [
+      "NVIDIA"
+    ],
+    "food": "Yes",
+    "link": "https://luma.com/NVIDIASeattlemeetup"
+  },
+  {
+    "title": "Arize Builders Meetup - Seattle - Boosting Claude Code performance with prompt learning",
+    "start-time": "2026-04-02T18:00:00.000-07:00",
+    "end-time": "2026-04-02T21:00:00.000-07:00",
+    "location": "The Collective Seattle",
+    "hosts": [
+      "Arize AI"
+    ],
+    "food": "Yes",
+    "link": "https://luma.com/lu0jkcst"
+  },
+  {
+    "title": "Beyond Software Optimizations: Breaking 100us Barrier in EC2",
+    "start-time": "2026-04-30T17:00:00.000-07:00",
+    "end-time": "2026-04-30T19:00:00.000-07:00",
+    "location": "Slalom Hawk Tower",
+    "hosts": [
+      "AWS User Group Seattle"
+    ],
+    "food": "Yes",
+    "link": "https://www.meetup.com/aws-seattle-officialevents/events/314340264/"
+  },
+  {
+    "title": "Agentic + AI Observability Meetup Seattle",
+    "start-time": "2026-04-22T17:00:00.000-07:00",
+    "end-time": "2026-04-22T20:30:00.000-07:00",
+    "location": "Databricks Bellevue",
+    "hosts": [
+      "Agentic + AI Observability"
+    ],
+    "food": "No",
+    "link": "https://luma.com/AgenticAIObservability_SEA"
+  },
+  {
+    "title": "Agentic + AI Observability Meetup Seattle",
+    "start-time": "2026-05-19T17:00:00.000-07:00",
+    "end-time": "2026-05-19T20:30:00.000-07:00",
+    "location": "Databricks Bellevue",
+    "hosts": [
+      "Agentic + AI Observability"
+    ],
+    "food": "No",
+    "link": "https://luma.com/Agentic_AI_5-19"
+  },
+  {
+    "title": "High-Performance Data Workflows with Python and DuckDB [PyData x MotherDuck]",
+    "start-time": "2026-04-30T17:30:00.000-07:00",
+    "end-time": "2026-04-30T20:30:00.000-07:00",
+    "location": "MotherDuck",
+    "hosts": [
+      "MotherDuck"
+    ],
+    "food": "No",
+    "link": "https://luma.com/motherduck-pydata"
+  },
+  {
+    "title": "The Shipyard x Lovable: Build Day",
+    "start-time": "2026-05-09T10:30:00.000-07:00",
+    "end-time": "2026-05-09T16:30:00.000-07:00",
+    "location": "Blueprint",
+    "hosts": [
+      "She Ships SaaS"
+    ],
+    "food": "Yes",
+    "link": "https://luma.com/swjc8x3b"
+  }
+]
