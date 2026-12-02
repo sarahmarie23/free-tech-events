@@ -4,7 +4,7 @@ export default {
   async email(message, env, ctx) {
     const subject = message.headers.get("subject") || "";
     const rawEmail = await PostalMime.parse(message.raw);
-    const emailBody = rawEmail.text || rawEmail.html || "";
+    const emailBody =   rawEmail.text?.trim() || rawEmail.html?.trim() || "";
 
     // First-pass spam and relevance screening
     function screenEmail(subject, emailBody) {
@@ -86,7 +86,7 @@ export default {
       };
     }
 
-    const result = screenEmail(subject, rawEmail);
+    const result = screenEmail(subject, emailBody);
 
     console.log("Email screening result:", {
       from: message.from,
@@ -95,7 +95,43 @@ export default {
       reason: result.reason
     });
 
-    // Testing only:
-    // No forwarding, Gemini calls, or Firestore writes.
+   // Skip emails identified as spam.
+  if (result.status === "SKIP") {
+    return;
+  }
+
+  // Send potentially relevant emails to Gemini through Vercel.
+  const response = await fetch(
+    "https://free-tech-events.vercel.app/api/parse-email",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-ingest-secret": env.EMAIL_INGEST_SECRET,
+        "x-vercel-protection-bypass": env.VERCEL_AUTOMATION_BYPASS_SECRET
+      },
+      body: JSON.stringify({
+        subject,
+        sender: message.from,
+        emailBody
+      })
+    }
+  );
+
+  if (!response.ok) {
+    const errorBody = await response.text();
+
+    console.error("Vercel API failed:", {
+      status: response.status,
+      body: errorBody.slice(0, 1000),
+      mitigated: response.headers.get("x-vercel-mitigated")
+    });
+
+    return;
+  }
+
+  const data = await response.json();
+
+  console.log("Gemini extraction summary:", data.summary);
   }
 };
