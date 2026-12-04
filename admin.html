@@ -14,6 +14,7 @@
     .btn { padding: 10px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; margin-right: 8px; }
     .btn-google { background-color: #4285f4; color: white; }
     .btn-approve { background-color: #28a745; color: white; }
+    .btn-approve:disabled { opacity: 0.4; cursor: not-allowed; background-color: #999; }
     .btn-reject { background-color: #dc3545; color: white; }
     .btn-logout { background-color: #6c757d; color: white; padding: 6px 12px; font-size: 12px; }
     .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
@@ -192,30 +193,51 @@ onAuthStateChanged(auth, async (user) => {
         .replace(/[^\p{L}\p{N}]/gu, "");
     }
 
-    async function findMatchingLocation(extractedName) {
-      const snapshot = await getDocs(collection(db, "locations"));
-      const searchName = normalizeName(extractedName);
+function normalizeAddress(address) {
+  return String(address || "")
+    .toLowerCase()
+    // Room/suite details do not define a separate venue.
+    .replace(/\b(?:room|rm|suite|ste|floor|fl)\s*#?\s*[\w-]+.*$/i, "")
+    .replace(/\bavenue\b/g, "ave")
+    .replace(/\bstreet\b/g, "st")
+    .replace(/\broad\b/g, "rd")
+    .replace(/\bboulevard\b/g, "blvd")
+    .replace(/\bnortheast\b/g, "ne")
+    .replace(/\bnorthwest\b/g, "nw")
+    .replace(/\bsoutheast\b/g, "se")
+    .replace(/\bsouthwest\b/g, "sw")
+    .replace(/[^a-z0-9]/g, "");
+}
 
-      for (const locationDoc of snapshot.docs) {
-        const location = locationDoc.data();
+  async function findMatchingLocation(extractedName, extractedAddress) {
+    // An address is required for automatic matching.
+    if (!extractedName || !extractedAddress) return null;
 
-        const knownNames = [
+    const snapshot = await getDocs(collection(db, "locations"));
+
+    const name = normalizeName(extractedName);
+    const address = normalizeAddress(extractedAddress);
+
+    const matches = snapshot.docs
+      .map(docSnap => ({
+        id: docSnap.id,
+        ...docSnap.data()
+      }))
+      .filter(location => {
+        const names = [
           location.name,
           ...(location.aliases || [])
         ];
 
-        if (knownNames.some(name =>
-          normalizeName(name) === searchName
-        )) {
-          return {
-            id: locationDoc.id,
-            ...location
-          };
-        }
-      }
+        return (
+          names.some(value => normalizeName(value) === name) &&
+          normalizeAddress(location.address) === address
+        );
+      });
 
-      return null;
-    }
+    // Ambiguous matches must be reviewed manually.
+    return matches.length === 1 ? matches[0] : null;
+  }
 
     async function findMatchingHost(extractedName) {
       const snapshot = await getDocs(collection(db, "hosts"));
@@ -355,9 +377,10 @@ onAuthStateChanged(auth, async (user) => {
           const item = docSnap.data();
           const id = docSnap.id;
 
-          const locationMatch = item.location
-            ? await findMatchingLocation(item.location)
-            : null;
+          const locationMatch = await findMatchingLocation(
+            item.location,
+            item.address
+          );
 
           const needsLocationReview = !locationMatch;
 
@@ -381,62 +404,83 @@ onAuthStateChanged(auth, async (user) => {
               ${formatEventDateTime(item["start-time"], item["end-time"])}
             </p>
 
-<div class="location-review-row"
-     data-extracted-name="${item.location || ""}">
+          <div class="location-review-row">
 
-  <p>
-    📍 <strong>Location:</strong> ${item.location || "Unspecified"}
+            <p>
+              📍 <strong>Location:</strong>
+              ${item.location || "Unspecified"}
+            </p>
 
-    ${locationMatch
-      ? `<span class="badge" style="background:#d4edda;color:#155724;">
-          ✓ Matched: ${locationMatch.name}
-        </span>`
-      : `<span class="badge badge-warn location-review-status">
-          ⚠️ Needs location review
-        </span>`
-    }
-  </p>
+            <p>
+              <strong>Extracted address:</strong>
+              ${item.address || "Not provided"}
+            </p>
 
-      ${!locationMatch ? `
-        <input
-          type="search"
-          class="location-match-search"
-          placeholder="Search existing locations..."
-          autocomplete="off"
-        >
+            <p class="location-review-status">
+              ${locationMatch
+                ? `✓ Matched: ${locationMatch.name}`
+                : "⚠️ Needs location review"}
+            </p>
 
-        <div class="location-search-results"></div>
+            <p class="selected-location-address">
+              ${locationMatch?.address || ""}
+            </p>
 
-        <label class="location-alias-option" style="display:none;">
-          <input type="checkbox" class="location-alias-checkbox">
-          Add extracted name as an alias
-        </label>
+            <label>
+              Choose or change location:
+              <input
+                type="search"
+                class="location-match-search"
+                placeholder="Search venue name or address..."
+                autocomplete="off"
+              >
+            </label>
 
-        <button type="button" class="mark-new-location">
-          + Create New Location
-        </button>
-        <div class="new-location-fields" style="display:none;">
-          <label>
-            Address:
-            <input
-              type="text"
-              class="new-location-address"
-              placeholder="Street address, city, state, ZIP"
-            >
-          </label>
-          <a href="#" class="verify-location-map"
-            style="display:inline-block; margin-top:8px;">
-            📍 Verify on Google Maps
-          </a>
-        </div>
-      ` : ""}
+            <div class="location-search-results"></div>
 
-    </div>
+            <label class="location-alias-option" style="display:none;">
+              <input type="checkbox" class="location-alias-checkbox">
+              Add extracted name as an alias
+            </label>
+
+            <button type="button" class="mark-new-location">
+              + Create New Location
+            </button>
+
+            <div class="new-location-fields" style="display:none;">
+              <label>
+                Address:
+                <input
+                  type="text"
+                  class="new-location-address"
+                  placeholder="Street address, city, state, ZIP"
+                >
+              </label>
+              </div>
+
+              <a href="#" class="verify-location-map">
+                📍 Verify on Google Maps
+              </a>
+              
+            <label>
+              Room / floor / directions:
+              <input
+                type="text"
+                class="event-location-details"
+                placeholder="Meeting Room #2, in the entry hallway"
+              >
+            </label>
+
+          </div>
 
           <p>👤 <strong>Hosts:</strong></p>
           ${hostMatches.map(({ extractedName, match }) => `
             <div class="host-review-row" data-extracted-name="${extractedName}" style="margin-left: 15px;">
               ${extractedName}
+              <label style="margin-left:12px;">
+                <input type="checkbox" class="host-ignore-toggle">
+                Ignore
+              </label>
               ${match
                 ? `<span class="badge" style="background:#d4edda;color:#155724;">
                     ✓ Matched: ${match.name}
@@ -458,12 +502,38 @@ onAuthStateChanged(auth, async (user) => {
                   <button type="button" class="mark-new-host">
                     + Create New Host
                   </button>
+                  <button type="button" class="ignore-host">
+                    Ignore Host
+                  </button>
                   `
               }
             </div>
           `).join("")}
             <p>🍕 <strong>Food:</strong> ${item.food || "Unspecified"} ${item.food === "Unspecified" ? '<span class="badge badge-warn">❓ Check link</span>' : ''}</p>
-            <p>🔗 <a href="${item.link}" target="_blank">View Original Event Page</a></p>
+            <div class="registration-review-row" style="margin-top:12px;">
+              <label>
+                🔗 <strong>Event Registration URL:</strong>
+                <input
+                  type="url"
+                  class="event-registration-url"
+                  placeholder="https://www.meetup.com/..."
+                  style="display:block; width:100%; margin-top:6px;"
+                >
+              </label>
+
+              <a href="#"
+                class="verify-event-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="display:inline-block; margin-top:8px;">
+                🔗 Open Event Page
+              </a>
+
+              <span class="registration-url-warning badge badge-warn"
+                    style="display:none;">
+                ⚠️ Registration URL required
+              </span>
+            </div>
             
             <div style="margin-top: 20px;">              
             <button
@@ -481,6 +551,47 @@ onAuthStateChanged(auth, async (user) => {
             </div>
           `;
 
+          const registrationInput =
+            card.querySelector(".event-registration-url");
+
+          const eventLink =
+            card.querySelector(".verify-event-link");
+          console.log("Admin event URL:", {
+            title: item.title,
+            registrationUrl: item.registrationUrl,
+            link: item.link
+          });
+          registrationInput.value =
+            item.registrationUrl || item.link || "";
+
+          function updateEventLink() {
+            const value = registrationInput.value.trim();
+
+            let valid = false;
+
+            try {
+              const url = new URL(value);
+              valid = ["https:", "http:"].includes(url.protocol);
+            } catch {
+              // Empty or invalid URL.
+            }
+
+            if (valid) {
+              eventLink.href = value;
+              eventLink.style.display = "inline-block";
+            } else {
+              eventLink.removeAttribute("href");
+              eventLink.style.display = "none";
+            }
+          }
+
+          registrationInput.addEventListener("input", () => {
+            updateEventLink();
+            updateApproveButton();
+          });
+
+          updateEventLink();
+
           // Prefill the address if Gemini extracted one.
           const addressInput = card.querySelector(".new-location-address");
 
@@ -489,6 +600,32 @@ onAuthStateChanged(auth, async (user) => {
           } 
 
           const mapsLink = card.querySelector(".verify-location-map");
+
+          if (mapsLink) {
+            mapsLink.addEventListener("click", (e) => {
+              e.preventDefault();
+
+              const locationRow = card.querySelector(".location-review-row");
+
+              const creatingNew =
+                locationRow.dataset.createNewLocation === "true";
+
+              const address = creatingNew
+                ? card.querySelector(".new-location-address")?.value.trim()
+                : card.querySelector(".selected-location-address")?.textContent.trim();
+
+              if (!address) {
+                alert("Select a location with an address first.");
+                return;
+              }
+
+              const mapsUrl =
+                "https://www.google.com/maps/search/?api=1&query=" +
+                encodeURIComponent(address);
+
+              window.open(mapsUrl, "_blank", "noopener,noreferrer");
+            });
+          }
 
           if (mapsLink && addressInput) {
             mapsLink.addEventListener("click", (e) => {
@@ -510,6 +647,42 @@ onAuthStateChanged(auth, async (user) => {
           }
 
           stagingList.appendChild(card);
+
+          // Handle ignoring an incorrectly extracted host
+          card.querySelectorAll(".ignore-host").forEach((button) => {
+            button.addEventListener("click", () => {
+              const hostRow = button.closest(".host-review-row");
+              const status = hostRow.querySelector(".host-review-status");
+
+              const ignored = hostRow.dataset.ignoreHost !== "true";
+
+              if (ignored) {
+                hostRow.dataset.ignoreHost = "true";
+                status.textContent = "✓ Ignored — will not be published";
+                status.style.color = "#666";
+                button.textContent = "Undo Ignore";
+                button.style.backgroundColor = "#ddd";
+              } else {
+                delete hostRow.dataset.ignoreHost;
+                status.textContent = "⚠️ Needs host review";
+                status.style.color = "";
+                button.textContent = "Ignore Host";
+                button.style.backgroundColor = "";
+              }
+
+              updateApproveButton();
+            });
+          });
+
+          card.querySelectorAll(".host-ignore-toggle").forEach((checkbox) => {
+            checkbox.addEventListener("change", () => {
+              const row = checkbox.closest(".host-review-row");
+
+              row.style.opacity = checkbox.checked ? "0.5" : "1";
+
+              updateApproveButton();
+            });
+          });
 
           // Handle creating a new host
           card.querySelectorAll(".mark-new-host").forEach((button) => {
@@ -544,27 +717,50 @@ onAuthStateChanged(auth, async (user) => {
 
             const hostRows = [...card.querySelectorAll(".host-review-row")];
 
-            const hostsReviewed = hostRows.length > 0 && hostRows.every(row => {
-              const input = row.querySelector(".host-match-search");
+            const activeHostRows = hostRows.filter(row =>
+              !row.querySelector(".host-ignore-toggle")?.checked
+            );
 
-              // Automatically matched hosts are already reviewed
-              if (!input) return true;
+            const hostsReviewed =
+              activeHostRows.length > 0 &&
+              activeHostRows.every(row => {
+                const input = row.querySelector(".host-match-search");
 
-              return Boolean(input.dataset.hostId) ||
-                    row.dataset.createNewHost === "true";
-            });
+                if (!input) return true;
+
+                return Boolean(input.dataset.hostId) ||
+                  row.dataset.createNewHost === "true";
+              });
 
             const locationRow = card.querySelector(".location-review-row");
             const locationInput = locationRow?.querySelector(".location-match-search");
 
             // Automatically matched locations are already reviewed
             const locationReviewed = Boolean(locationRow) && (
-              !locationInput ||
-              Boolean(locationInput.dataset.locationId) ||
-              locationRow.dataset.createNewLocation === "true"
+              Boolean(locationInput?.dataset.locationId) ||
+              (
+                locationRow.dataset.createNewLocation === "true" &&
+                Boolean(
+                  locationRow.querySelector(".new-location-address")
+                    ?.value.trim()
+                )
+              )
             );
 
-            const readyToApprove = hostsReviewed && locationReviewed;
+            const registrationInput = card.querySelector(".event-registration-url");
+
+            let registrationReviewed = false;
+
+            try {
+              const url = new URL(registrationInput.value.trim());
+              registrationReviewed =
+                url.protocol === "https:" || url.protocol === "http:";
+            } catch {
+              registrationReviewed = false;
+            }
+
+            const readyToApprove =
+              hostsReviewed && locationReviewed && registrationReviewed;
 
             approveButton.disabled = !readyToApprove;
             approveButton.textContent = readyToApprove
@@ -575,6 +771,13 @@ onAuthStateChanged(auth, async (user) => {
               ? ""
               : "Complete host and location review first";
           }
+
+          updateApproveButton();
+
+          // Recheck approval when the new location address changes.
+          card.querySelector(".new-location-address")
+            ?.addEventListener("input", updateApproveButton);
+
 
           // Handle creating a new location
           card.querySelectorAll(".mark-new-location").forEach((button) => {
@@ -628,7 +831,7 @@ onAuthStateChanged(auth, async (user) => {
               matches.forEach((location) => {
                 const button = document.createElement("button");
                 button.type = "button";
-                button.textContent = location.name;
+                button.textContent = `${location.name} — ${location.address || "Address unknown"}`;                
                 button.style.display = "block";
                 button.style.width = "100%";
                 button.style.textAlign = "left";
@@ -636,6 +839,10 @@ onAuthStateChanged(auth, async (user) => {
                 button.addEventListener("click", () => {
                   locationInput.value = location.name;
                   locationInput.dataset.locationId = location.id;
+
+                  locationRow.querySelector(".selected-location-address")
+                    .textContent = location.address || "Address unavailable";
+
                   delete locationRow.dataset.createNewLocation;
                   locationRow.querySelector(".new-location-fields").style.display = "none";
 
@@ -649,6 +856,8 @@ onAuthStateChanged(auth, async (user) => {
 
                   const status = locationRow.querySelector(".location-review-status");
                   status.textContent = `✓ Selected: ${location.name}`;
+                  locationRow.querySelector(".selected-location-address")
+                    .textContent = location.address || "";
                   status.style.color = "green";
                   updateApproveButton();
                 });
@@ -656,6 +865,18 @@ onAuthStateChanged(auth, async (user) => {
                 resultsContainer.appendChild(button);
               });
             }
+
+            if (locationMatch) {
+              locationInput.value = locationMatch.name;
+              locationInput.dataset.locationId = locationMatch.id;
+            }
+
+            const detailsInput = card.querySelector(".event-location-details");
+
+            detailsInput.value =
+              item.locationDetails ||
+              item.location?.details ||
+              "";
 
             // Search as you type
             locationInput.addEventListener("input", () => {
@@ -825,6 +1046,9 @@ window.approveEvent = async (id) => {
     for (let i = 0; i < extractedHosts.length; i++) {
       const extractedName = extractedHosts[i];
       const row = rows[i];
+      if (row.querySelector(".host-ignore-toggle")?.checked) {
+        continue;
+      }
       const input = row.querySelector(".host-match-search");
 
       const automaticMatch = await findMatchingHost(extractedName);
@@ -873,52 +1097,41 @@ window.approveEvent = async (id) => {
       return;
     }
 
-    // Resolve location
-    const extractedLocation = data.location || "";
-    const locationRow = card.querySelector(".location-review-row");
-    const locationInput = locationRow?.querySelector(".location-match-search");
-
-    if (!locationRow || !extractedLocation.trim()) {
-      alert("Please review the event location.");
+    if (approvedHosts.length === 0) {
+      alert("Please keep at least one event host.");
       return;
     }
 
+    // Resolve location using the administrator's selection.
+    const extractedLocation = data.location || "";
+    const locationRow = card.querySelector(".location-review-row");
+    const locationInput =
+      locationRow?.querySelector(".location-match-search");
+
+    const locationDetails =
+      locationRow?.querySelector(".event-location-details")
+        ?.value.trim() || "";
+
     let approvedLocation;
 
-    const automaticLocation = await findMatchingLocation(extractedLocation);
-
-    if (automaticLocation) {
-      approvedLocation = {
-        id: automaticLocation.id,
-        displayName: extractedLocation,
-        details: ""
-      };
-    } else if (locationInput?.dataset.locationId) {
-      // Existing location selected manually
-      const locationId = locationInput.dataset.locationId;
-      const locationRef = doc(db, "locations", locationId);
-
-      if (locationRow.querySelector(".location-alias-checkbox")?.checked) {
-        batch.update(locationRef, {
-          aliases: arrayUnion(extractedLocation)
-        });
-      }
-
-      approvedLocation = {
-        id: locationId,
-        displayName: locationInput.value,
-        details: ""
-      };
-    } else if (locationRow.dataset.createNewLocation === "true") {
-      // New location
+    if (locationRow?.dataset.createNewLocation === "true") {
       const address = locationRow
         .querySelector(".new-location-address")
         ?.value.trim() || "";
 
-      const isTBD = /\b(TBD|TBA)\b/i.test(extractedLocation);
+      if (!address) {
+        alert("Please enter the new location's address.");
+        return;
+      }
 
-      if (!address && !isTBD) {
-        alert(`Please enter an address for: ${extractedLocation}`);
+      // Prevent creating another record for the same venue.
+      const existingLocation = await findMatchingLocation(
+        extractedLocation,
+        address
+      );
+
+      if (existingLocation) {
+        alert("This venue already exists. Select it instead.");
         return;
       }
 
@@ -933,12 +1146,40 @@ window.approveEvent = async (id) => {
       approvedLocation = {
         id: newLocationRef.id,
         displayName: extractedLocation,
-        details: ""
+        details: locationDetails
       };
+
+    } else if (locationInput?.dataset.locationId) {
+      const locationId = locationInput.dataset.locationId;
+      const locationRef = doc(db, "locations", locationId);
+      const locationSnap = await getDoc(locationRef);
+
+      if (!locationSnap.exists()) {
+        alert("Selected location no longer exists.");
+        return;
+      }
+
+      const location = locationSnap.data();
+
+      approvedLocation = {
+        id: locationId,
+        displayName: location.name,
+        details: locationDetails
+      };
+
+      if (locationRow.querySelector(".location-alias-checkbox")?.checked) {
+        batch.update(locationRef, {
+          aliases: arrayUnion(extractedLocation)
+        });
+      }
+
     } else {
-      alert(`Please review location: ${extractedLocation}`);
+      alert("Please select or create a location.");
       return;
     }
+
+    // Preserve event-specific room and directions.
+    data.locationDetails = locationDetails;
 
     // Prepare the approved event
     delete data.is_new_host;

@@ -1,5 +1,9 @@
-
+import { enrichEventFromWeb } from "./event-page.js";
 import { GoogleGenAI } from "@google/genai";
+import { createHash } from "node:crypto";
+import { getAdminDb } from "./firebase-admin.js";
+import { resolveMeetupLink } from "./meetup-link.js";
+import { load } from "cheerio";
 
 // Initial launch settings.
 // Additional regions can be enabled later.
@@ -27,7 +31,9 @@ function normalizeEventUrl(value) {
     if (
       hostname === "clicks.meetup.com" ||
       hostname === "urldefense.com" ||
-      hostname.endsWith(".urldefense.com")
+      hostname.endsWith(".urldefense.com") ||
+      hostname === "ct.sendgrid.net" ||
+      hostname.endsWith(".ct.sendgrid.net")
     ) {
       return null;
     }
@@ -180,6 +186,215 @@ function prepareStagingEvent(event) {
     eligibilityReasons: event.eligibilityReasons || [],
     missingInformation: event.missingInformation || []
   };
+}
+
+async function isAlreadyPublished(db, event) {
+  const snapshot = await db.collection("events").get();
+
+  const eventDate = event.date || "";
+  const eventTitle = event.title?.trim().toLowerCase() || "";
+  const eventUrl = normalizeEventUrl(event.registrationUrl);
+
+  for (const doc of snapshot.docs) {
+    const published = doc.data();
+
+    const publishedDate =
+      published["start-time"]?.slice(0, 10) || "";
+
+    if (!eventDate || eventDate !== publishedDate) {
+      continue;
+    }
+
+    const publishedUrl = normalizeEventUrl(
+      published.link || published.registrationUrl
+    );
+
+    // Same registration URL and date.
+    if (eventUrl && publishedUrl === eventUrl) {
+      return true;
+    }
+
+    // Same title, date, and venue.
+    const publishedTitle =
+      published.title?.trim().toLowerCase() || "";
+
+    const eventLocation =
+      event.locationName?.trim().toLowerCase() || "";
+
+    const publishedLocation =
+      typeof published.location === "string"
+        ? published.location.trim().toLowerCase()
+        : typeof published.location?.name === "string"
+          ? published.location.name.trim().toLowerCase()
+          : "";
+
+    if (
+      eventTitle &&
+      eventTitle === publishedTitle &&
+      eventLocation &&
+      eventLocation === publishedLocation
+    ) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+async function saveStagingEvents(events) {
+  const db = getAdminDb();
+
+  let saved = 0;
+  let duplicates = 0;
+
+  for (const event of events) {
+    if (
+      event.eligibility !== "eligible" &&
+      event.eligibility !== "needs_review"
+    ) {
+      continue;
+    }
+
+    if (await isAlreadyPublished(db, event)) {
+      duplicates++;
+      continue;
+    }
+
+    // Use the title and date to identify an event.
+    const identity = [
+      event.title?.trim().toLowerCase(),
+      event.date,
+      event.locationName?.trim().toLowerCase()
+    ].join("|");
+
+    const documentId = createHash("sha256")
+      .update(identity)
+      .digest("hex");
+
+    const document = {
+      ...prepareStagingEvent(event),
+      importedAt: new Date().toISOString(),
+      importSource: "email"
+    };
+
+    try {
+      // create() fails if this document already exists.
+      await db.collection("staging_events")
+        .doc(documentId)
+        .create(document);
+
+      saved++;
+    } catch (error) {
+      if (error.code === 6 || error.code === "already-exists") {
+        duplicates++;
+
+        const eventRef = db.collection("staging_events").doc(documentId);
+        const snapshot = await eventRef.get();
+
+        if (!snapshot.exists) {
+          continue;
+        }
+
+        const existing = snapshot.data();
+        const updates = {};
+
+        const isMissing = (value) =>
+          value == null ||
+          (typeof value === "string" &&
+            ["", "unknown", "unspecified"].includes(
+              value.trim().toLowerCase()
+            ));
+
+        // Fill missing fields without replacing existing values.
+        const fields = [
+          "registrationUrl",
+          "enrichmentSource",
+          "locationName",
+          "address",
+          "food",
+          "foodDetails",
+          "format"
+        ];
+
+        for (const field of fields) {
+          if (
+            isMissing(existing[field]) &&
+            !isMissing(document[field])
+          ) {
+            updates[field] = document[field];
+          }
+        }
+
+        // A format description is not a room or directions.
+        if (
+          isMissing(existing.locationDetails) ||
+          /^(in.person only|online only|hybrid)$/i.test(
+            String(existing.locationDetails).trim()
+          )
+        ) {
+          if (!isMissing(document.locationDetails)) {
+            updates.locationDetails = document.locationDetails;
+          }
+        }
+
+        if (Object.keys(updates).length > 0) {
+          await eventRef.update(updates);
+
+          console.log("Updated staged event:", document.title, {
+            fields: Object.keys(updates)
+          });
+        }
+
+      } else {
+        throw error;
+      }
+    }
+  }
+
+  return { saved, duplicates };
+}
+
+async function findMeetupEventUrl(emailBody) {
+  const $ = load(emailBody || "");
+
+  // Look for links attached to event titles.
+  const links = $("a[href]")
+    .map((_, element) => ({
+      text: $(element).text().trim(),
+      url: $(element).attr("href")
+    }))
+    .get();
+
+  for (const link of links) {
+    if (!link.url) continue;
+
+    try {
+      const url = new URL(link.url);
+
+      // A direct Meetup event link.
+      if (
+        url.protocol === "https:" &&
+        url.hostname === "www.meetup.com" &&
+        /^\/[^/]+\/events\/\d+\/?$/.test(url.pathname)
+      ) {
+        return url.origin + url.pathname;
+      }
+
+      // A Meetup tracking link.
+      if (
+        ["http:", "https:"].includes(url.protocol) &&
+        url.hostname === "clicks.meetup.com"
+      ) {
+        const resolved = await resolveMeetupLink(link.url);
+
+        if (resolved) return resolved;
+      }
+    } catch (error) {
+      console.warn("Could not resolve email link:", error.message);
+    }
+  }
+
+  return null;
 }
 
 export default async function handler(req, res) {
@@ -594,7 +809,37 @@ ${emailBody}
       }
     }
 
-    // Report results without saving anything.
+    const discoveredMeetupUrl = await findMeetupEventUrl(emailBody);
+
+    // Enrich extracted events using their official event pages.
+    for (const event of extracted.events) {
+      if (
+        event.eligibility === "eligible" ||
+        event.eligibility === "needs_review"
+      ) {
+        if (!event.registrationUrl && discoveredMeetupUrl) {
+          event.registrationUrl = discoveredMeetupUrl;
+        }
+        console.log("Before enrichment:", {
+        title: event.title,
+        date: event.date,
+        registrationUrl: event.registrationUrl
+      });
+
+      await enrichEventFromWeb(ai, event);
+
+      console.log("After enrichment:", {
+        title: event.title,
+        enrichmentSource: event.enrichmentSource,
+        address: event.address,
+        food: event.food
+      });
+      }
+    }
+      // Save eligible events to Firestore for admin review.
+      const stagingResult = await saveStagingEvents(extracted.events);
+
+      console.log("Firestore staging result:", stagingResult);
     const summary = {
       total: extracted.events.length,
       eligible: extracted.events.filter(
@@ -611,6 +856,7 @@ ${emailBody}
     return res.status(200).json({
       success: true,
       summary,
+      stagingResult,
       events: extracted.events,
 
       stagingPreview: extracted.events
