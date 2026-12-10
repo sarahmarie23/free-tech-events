@@ -150,9 +150,11 @@ function createAndAppendEventItem(event, hostsData, eventList) {
   eventItem.className = "event-card";
 
   // Support both old string locations and new location objects
-const locationName = typeof event.location === "string"
-  ? event.location
-  : event.location?.displayName || "TBD";
+  const locationName = typeof event.location === "string"
+    ? event.location
+    : event.location?.displayName || "TBD";
+
+  const isCanceled = event.status === "canceled";
 
   eventItem.innerHTML = `
     <div class="host-images">
@@ -160,7 +162,18 @@ const locationName = typeof event.location === "string"
     </div>
 
     <div class="event-info">
-      <strong class="event-title">${escapeHtml(event.title)}</strong>
+      <strong class="event-title">
+        ${escapeHtml(event.title)}
+        ${isCanceled ? `
+          <span class="event-canceled">Canceled</span>
+        ` : ""}
+      </strong>
+
+      ${isCanceled && event.statusDetails ? `
+        <div class="event-cancellation-details">
+          ${escapeHtml(event.statusDetails)}
+        </div>
+      ` : ""}
 
       ${formattedFormat ? `
         <div class="event-format">${formattedFormat}</div>
@@ -179,7 +192,9 @@ const locationName = typeof event.location === "string"
         </div>
       ` : ""}
 
-      <div>🍕 Food: ${formattedFood}</div>
+      ${!isCanceled ? `
+        <div>🍕 Food: ${formattedFood}</div>
+      ` : ""}
 
       <a href="${event.link}" class="event-link"
         target="_blank" rel="noopener noreferrer">
@@ -187,6 +202,7 @@ const locationName = typeof event.location === "string"
       </a>
     </div>
   `;
+
 
 
   eventList.appendChild(eventItem);
