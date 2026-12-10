@@ -62,7 +62,40 @@
       <p id="import-event-status" role="status"></p>
     </div>
 
-    <div id="staging-list">Loading pending events...</div>
+    <div style="margin-bottom: 20px;">
+      <button id="review-tab" class="btn btn-approve">
+        Review Events
+      </button>
+
+      <button id="manage-tab" class="btn">
+        Manage Events
+      </button>
+    </div>
+
+    <section id="review-section">
+      <div id="staging-list">
+        Loading pending events...
+      </div>
+    </section>
+
+    <section id="manage-section" class="hidden">
+      <div class="card">
+        <h3>Manage Published Events</h3>
+        <p>Search and update events already on the website.</p>
+
+        <input
+          id="published-event-search"
+          type="search"
+          placeholder="Search event title..."
+          style="width:100%; padding:10px; box-sizing:border-box;"
+        >
+      </div>
+
+      <div id="published-events-list">
+        Published events will appear here.
+      </div>
+    </section>
+
   </div>
 
   <!-- Firebase Modular SDKs -->
@@ -72,7 +105,7 @@
       getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut 
     } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { 
-      getFirestore, collection, getDocs, getDoc, doc, deleteDoc, addDoc, writeBatch, arrayUnion 
+      getFirestore, collection, getDocs, getDoc, doc, deleteDoc, addDoc, writeBatch, arrayUnion, updateDoc 
     } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     // Firebase configuration
@@ -95,6 +128,24 @@
     const googleBtn = document.getElementById("google-signin-btn");
     const loginError = document.getElementById("login-error");
     const stagingList = document.getElementById("staging-list");
+
+    const reviewTab = document.getElementById("review-tab");
+    const manageTab = document.getElementById("manage-tab");
+
+    const reviewSection = document.getElementById("review-section");
+    const manageSection = document.getElementById("manage-section");
+
+    reviewTab.addEventListener("click", () => {
+      reviewSection.classList.remove("hidden");
+      manageSection.classList.add("hidden");
+    });
+
+    manageTab.addEventListener("click", async () => {
+      reviewSection.classList.add("hidden");
+      manageSection.classList.remove("hidden");
+
+      await loadPublishedEvents();
+    });
 
     const importBtn = document.getElementById("import-event-btn");
     const importStatus = document.getElementById("import-event-status");
@@ -360,6 +411,157 @@ function normalizeAddress(address) {
 
       return `${date} · ${startTime}${endTime ? `–${endTime}` : ""}`;
     }
+
+
+    let publishedEvents = [];
+
+    async function loadPublishedEvents() {
+      const container = document.getElementById("published-events-list");
+      container.textContent = "Loading published events...";
+
+      try {
+        const snapshot = await getDocs(collection(db, "events"));
+
+        publishedEvents = snapshot.docs.map(docSnap => ({
+          id: docSnap.id,
+          ...docSnap.data()
+        }));
+
+        renderPublishedEvents();
+      } catch (error) {
+        console.error("Error loading published events:", error);
+        container.textContent = "Unable to load published events: " + error.message;
+      }
+    }
+
+    function renderPublishedEvents() {
+      const container = document.getElementById("published-events-list");
+      const search = document.getElementById("published-event-search")
+        .value.toLowerCase().trim();
+
+      container.replaceChildren();
+
+      const filtered = publishedEvents.filter(event =>
+        (event.title || "").toLowerCase().includes(search)
+      );
+
+      if (filtered.length === 0) {
+        container.textContent = "No matching published events.";
+        return;
+      }
+
+      for (const event of filtered) {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const title = document.createElement("h3");
+        title.textContent = event.title || "Untitled Event";
+
+        const date = document.createElement("p");
+        date.textContent = "📅 " + formatEventDateTime(
+          event["start-time"],
+          event["end-time"]
+        );
+
+
+        const statusLabel = document.createElement("label");
+        statusLabel.textContent = "Event status: ";
+        statusLabel.style.display = "block";
+        statusLabel.style.marginBottom = "10px";
+
+        const statusSelect = document.createElement("select");
+
+        for (const value of ["scheduled", "canceled", "postponed"]) {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent =
+            value.charAt(0).toUpperCase() + value.slice(1);
+          statusSelect.appendChild(option);
+        }
+
+        statusSelect.value = event.status || "scheduled";
+        statusLabel.appendChild(statusSelect);
+
+        const detailsLabel = document.createElement("label");
+        detailsLabel.textContent = "Status explanation:";
+        detailsLabel.style.display = "block";
+
+        const detailsInput = document.createElement("textarea");
+        detailsInput.value = event.statusDetails || "";
+        detailsInput.rows = 3;
+        detailsInput.style.width = "100%";
+        detailsInput.style.boxSizing = "border-box";
+        detailsInput.style.marginTop = "6px";
+
+        detailsLabel.appendChild(detailsInput);
+
+        function updateDetailsVisibility() {
+          const needsExplanation =
+            statusSelect.value === "canceled" ||
+            statusSelect.value === "postponed";
+
+          detailsLabel.style.display = needsExplanation ? "block" : "none";
+        }
+
+        statusSelect.addEventListener("change", updateDetailsVisibility);
+        updateDetailsVisibility();
+
+        const saveButton = document.createElement("button");
+        saveButton.type = "button";
+        saveButton.className = "btn btn-approve";
+        saveButton.textContent = "Save Changes";
+        saveButton.style.marginTop = "10px";
+
+        const message = document.createElement("p");
+        message.setAttribute("role", "status");
+
+        saveButton.addEventListener("click", async () => {
+          const nextStatus = statusSelect.value;
+          const nextDetails = detailsInput.value.trim();
+
+          saveButton.disabled = true;
+          message.textContent = "Saving...";
+
+          try {
+            const user = auth.currentUser;
+
+            if (!user || adminDashboard.classList.contains("hidden")) {
+              throw new Error("Administrator access required.");
+            }
+
+            await updateDoc(doc(db, "events", event.id), {
+              status: nextStatus,
+              statusDetails: nextDetails
+            });
+
+            event.status = nextStatus;
+            event.statusDetails = nextDetails;
+
+            message.textContent = "Changes saved successfully!";
+          } catch (error) {
+            console.error("Error updating event:", error);
+            message.textContent = "Save failed: " + error.message;
+          } finally {
+            saveButton.disabled = false;
+          }
+        });
+
+        card.append(
+          title,
+          date,
+          statusLabel,
+          detailsLabel,
+          saveButton,
+          message
+        );
+
+        container.appendChild(card);
+      }
+    }
+
+    document.getElementById("published-event-search")
+      .addEventListener("input", renderPublishedEvents);
+
 
     // FETCH & RENDER STAGED EVENTS FROM FIRESTORE
     async function loadStagedEvents() {
