@@ -88,6 +88,35 @@ async function findDuplicate(db, event) {
 }
 
 export default async function handler(req, res) {
+  
+  // Allow the live website to access this API.
+  const allowedOrigins = [
+    "https://freetechevents.com",
+    "https://www.freetechevents.com"
+  ];
+
+  const origin = req.headers.origin;
+
+  if (allowedOrigins.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader(
+      "Access-Control-Allow-Methods",
+      "POST, OPTIONS"
+    );
+    res.setHeader(
+      "Access-Control-Allow-Headers",
+      "Content-Type, Authorization"
+    );
+  }
+
+  // Handle browser CORS preflight requests.
+  if (req.method === "OPTIONS") {
+    return res.status(
+      allowedOrigins.includes(origin) ? 204 : 403
+    ).end();
+  }
+
   if (req.method !== "POST") {
     return res.status(405).json({
       error: "Method not allowed"
