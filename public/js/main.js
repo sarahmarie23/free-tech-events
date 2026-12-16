@@ -127,7 +127,7 @@ function createAndAppendEventItem(event, hostsData, eventList) {
         )
       : hostsData.find(host => host.id === eventHost.id);
 
-    const image = matchingHost?.image || "/images/not-found.webp";
+    const image = matchingHost?.image || "/public/images/not-found.webp";
 
     return `<img src="${image}" alt="${hostName}" class="host-image">`;
   }).join('');

@@ -1,3 +1,4 @@
+import { discoverEventLink } from "./event-links.js";
 import { enrichEventFromWeb } from "./event-page.js";
 import { GoogleGenAI } from "@google/genai";
 import { createHash } from "node:crypto";
@@ -814,27 +815,40 @@ ${emailBody}
     // Enrich extracted events using their official event pages.
     for (const event of extracted.events) {
       if (
-        event.eligibility === "eligible" ||
-        event.eligibility === "needs_review"
+        event.eligibility !== "eligible" &&
+        event.eligibility !== "needs_review"
       ) {
-        if (!event.registrationUrl && discoveredMeetupUrl) {
-          event.registrationUrl = discoveredMeetupUrl;
-        }
-        console.log("Before enrichment:", {
-        title: event.title,
-        date: event.date,
-        registrationUrl: event.registrationUrl
+        continue;
+      }
+
+      if (!event.registrationUrl) {
+
+        console.log("Link discovery input:", {
+        event: event.title,
+        length: emailBody?.length,
+        containsHtmlLinks: /<a\b/i.test(emailBody || ""),
+        containsSendGrid: (emailBody || "").includes("ct.sendgrid.net")
       });
+        console.log("Link discovery input:", {
+          event: event.title,
+          length: emailBody?.length,
+          containsHtmlLinks: /<a\b/i.test(emailBody || ""),
+          containsSendGrid: (emailBody || "").includes("ct.sendgrid.net")
+        });
+
+        const discoveredUrl = await discoverEventLink(
+          emailBody,
+          event.title
+        );
+
+        console.log("Discovered event URL:", discoveredUrl);
+
+        if (discoveredUrl) {
+          event.registrationUrl = discoveredUrl;
+        }
+      }
 
       await enrichEventFromWeb(ai, event);
-
-      console.log("After enrichment:", {
-        title: event.title,
-        enrichmentSource: event.enrichmentSource,
-        address: event.address,
-        food: event.food
-      });
-      }
     }
       // Save eligible events to Firestore for admin review.
       const stagingResult = await saveStagingEvents(extracted.events);

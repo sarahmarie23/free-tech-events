@@ -6,21 +6,68 @@ export async function readEventPage(url) {
 
   // Start with Meetup event pages only.
   // We'll add other trusted event platforms later.
+  const isMeetupEvent =
+    parsedUrl.hostname === "www.meetup.com" &&
+    /^\/[^/]+\/events\/\d+\/?$/.test(parsedUrl.pathname);
+
+  const isGdgEvent =
+    parsedUrl.hostname === "gdg.community.dev" &&
+    /^\/events\/details\/[^/]+\/?$/.test(parsedUrl.pathname);
+
   if (
     parsedUrl.protocol !== "https:" ||
-    parsedUrl.hostname !== "www.meetup.com" ||
-    !/^\/[^/]+\/events\/\d+\/?$/.test(parsedUrl.pathname)
+    (!isMeetupEvent && !isGdgEvent)
   ) {
     throw new Error("Unsupported event page URL");
   }
 
-  const response = await fetch(parsedUrl.toString(), {
-    redirect: "follow",
+
+let currentUrl = parsedUrl.toString();
+let response;
+
+for (let step = 0; step < 5; step++) {
+  const current = new URL(currentUrl);
+
+  const allowedMeetup =
+    current.protocol === "https:" &&
+    current.hostname === "www.meetup.com" &&
+    /^\/[^/]+\/events\/\d+\/?$/.test(current.pathname);
+
+  const allowedGdg =
+    current.protocol === "https:" &&
+    current.hostname === "gdg.community.dev" &&
+    /^\/events\/details\/[^/]+\/?$/.test(current.pathname);
+
+  if (!allowedMeetup && !allowedGdg) {
+    throw new Error("Unsafe event page redirect");
+  }
+
+  response = await fetch(currentUrl, {
+    redirect: "manual",
     signal: AbortSignal.timeout(10000),
     headers: {
       "User-Agent": "FreeTechEvents/1.0"
     }
   });
+
+  if (![301, 302, 303, 307, 308].includes(response.status)) {
+    break;
+  }
+
+  const location = response.headers.get("location");
+
+  if (!location) {
+    throw new Error("Redirect has no destination");
+  }
+
+  currentUrl = new URL(location, currentUrl).toString();
+  response = null;
+}
+
+if (!response) {
+  throw new Error("Too many event page redirects");
+}
+
 
   if (!response.ok) {
     throw new Error(`Event page returned ${response.status}`);
@@ -34,22 +81,54 @@ export async function readEventPage(url) {
 
   const html = await response.text();
 
-  if (html.length > 500000) {
-    throw new Error("Event page is too large");
-  }
+    console.log("Event page HTML length:", html.length);
+
+    if (html.length > 1500000) {
+      throw new Error("Event page is too large");
+    }
+
 
   const $ = load(html);
 
+  // Extract JSON-LD structured data before removing scripts.
+  const structuredData = [];
+
+  $('script[type="application/ld+json"]').each((_, element) => {
+    try {
+      const raw = $(element).html();
+
+      if (!raw || raw.length > 100000) return;
+
+      const data = JSON.parse(raw);
+
+      structuredData.push(data);
+    } catch {
+      // Ignore invalid structured data.
+    }
+  });
+
+  // Remove scripts and other elements that aren't readable content.
   $("script, style, noscript, svg").remove();
+
 
   const pageText = $("body")
     .text()
     .replace(/\s+/g, " ")
     .trim();
 
+
+  const cleanUrl = new URL(parsedUrl.toString());
+
+  // Meetup event pages do not need referral query parameters.
+  if (cleanUrl.hostname === "www.meetup.com") {
+    cleanUrl.search = "";
+    cleanUrl.hash = "";
+  }
+
   return {
-    url: parsedUrl.toString(),
-    text: pageText.slice(0, 20000)
+    url: cleanUrl.toString(),
+    text: pageText.slice(0, 20000),
+    structuredData
   };
 }
 

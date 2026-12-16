@@ -45,6 +45,59 @@
     <hr style="border: 0; border-top: 1px solid #e0e0e0; margin-bottom: 20px;">
 
     <div class="card">
+      <h3>🔗 Import Event from URL</h3>
+
+      <p>
+        Paste a public event link to automatically
+        extract event details for review.
+      </p>
+
+      <label for="event-url-input">
+        Event URL:
+      </label>
+
+      <input
+        type="url"
+        id="event-url-input"
+        placeholder="https://luma.com/..."
+        style="width:100%; padding:10px; box-sizing:border-box; margin:8px 0;"
+      >
+
+      <button
+        id="extract-event-btn"
+        type="button"
+        class="btn btn-approve"
+        disabled
+      >
+        Extract Event
+      </button>
+
+      <p id="event-extraction-status" role="status"></p>
+
+      <section id="event-import-preview" hidden>
+        <h3>Extracted Event</h3>
+
+        <p><strong>Title:</strong> <span id="import-title"></span></p>
+        <p><strong>Date:</strong> <span id="import-date"></span></p>
+        <p><strong>Time:</strong> <span id="import-time"></span></p>
+        <p><strong>Hosts:</strong> <span id="import-hosts"></span></p>
+        <p><strong>Venue:</strong> <span id="import-venue"></span></p>
+        <p><strong>Location:</strong> <span id="import-address"></span></p>
+        <p><strong>Format:</strong> <span id="import-format"></span></p>
+        <p><strong>Food:</strong> <span id="import-food"></span></p>
+        <p><strong>Eligibility:</strong> <span id="import-eligibility"></span></p>
+        <p><strong>Duplicate:</strong> <span id="import-duplicate"></span></p>
+        <p><strong>Notes:</strong> <span id="import-notes"></span></p>
+
+        <button id="save-import-btn" type="button" disabled>
+          Add to Review Queue
+        </button>
+      </section>
+
+    </div>
+
+
+    <div class="card">
       <h3>Import Event</h3>
       <p>Paste an event JSON object to add it to the review queue.</p>
 
@@ -128,6 +181,226 @@
     const googleBtn = document.getElementById("google-signin-btn");
     const loginError = document.getElementById("login-error");
     const stagingList = document.getElementById("staging-list");
+
+    const eventUrlInput = document.getElementById("event-url-input");
+    const extractEventBtn = document.getElementById("extract-event-btn");
+    const extractionStatus = document.getElementById("event-extraction-status");
+    let extractedEventUrl = null;
+
+    function validateEventUrl() {
+      const value = eventUrlInput.value.trim();
+
+      try {
+        const url = new URL(value);
+
+        extractEventBtn.disabled =
+          url.protocol !== "https:";
+      } catch {
+        extractEventBtn.disabled = true;
+      }
+    }
+
+    eventUrlInput.addEventListener("input", validateEventUrl);
+
+    eventUrlInput.addEventListener("input", () => {
+      extractedEventUrl = null;
+      document.getElementById("event-import-preview").hidden = true;
+      document.getElementById("save-import-btn").disabled = true;
+    });
+
+    extractEventBtn.addEventListener("click", async () => {
+      const preview = document.getElementById("event-import-preview");
+      const saveButton = document.getElementById("save-import-btn");
+
+      // Clear the previous extraction.
+      preview.hidden = true;
+      saveButton.disabled = true;
+      extractedEventUrl = null;
+
+      extractEventBtn.disabled = true;
+      extractionStatus.textContent = "Checking event URL...";
+
+      try {
+        const user = auth.currentUser;
+
+        if (!user) {
+          throw new Error("Please sign in first.");
+        }
+
+        const token = await user.getIdToken();
+
+        const response = await fetch("/api/import-url", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            url: eventUrlInput.value.trim()
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || "Import failed");
+        }
+
+        extractionStatus.textContent =
+          result.message || "Extraction complete.";
+
+        // Display the extracted event while result is in scope.
+        if (result.success && result.event) {
+          displayImportedEvent(
+            result.event,
+            result.duplicateCheck
+          );
+        }
+
+      } catch (error) {
+        console.error("URL import error:", error);
+        extractionStatus.textContent = error.message;
+      } finally {
+        validateEventUrl();
+      }
+    });
+
+
+    function displayImportedEvent(event, duplicateCheck) {
+      const preview = document.getElementById("event-import-preview");
+      const saveButton = document.getElementById("save-import-btn");
+
+      const setText = (id, value) => {
+        document.getElementById(id).textContent =
+          value == null || value === "" ? "Not specified" : String(value);
+      };
+
+      setText("import-title", event.title);
+      setText("import-date", event.date);
+      
+      function formatTime(time) {
+        if (!time) return null;
+
+        const [hours, minutes] = time.split(":").map(Number);
+
+        if (!Number.isInteger(hours) || !Number.isInteger(minutes)) {
+          return time;
+        }
+
+        const hour12 = hours % 12 || 12;
+        const period = hours >= 12 ? "PM" : "AM";
+
+        return `${hour12}:${String(minutes).padStart(2, "0")} ${period}`;
+      }
+
+      const time = [event.startTime, event.endTime]
+        .filter(Boolean)
+        .map(formatTime)
+        .join(" – ");
+
+      setText("import-time", time);
+
+      setText("import-hosts", (event.hosts || []).join(", "));
+      setText("import-venue", event.locationName);
+      setText("import-address", event.address);
+      setText("import-format", event.format);
+      setText("import-food", event.food);
+      setText("import-eligibility", event.eligibility);
+
+      const isDuplicate = duplicateCheck?.isDuplicate === true;
+
+      setText(
+        "import-duplicate",
+        isDuplicate
+          ? duplicateCheck.collection === "events"
+            ? "Already published"
+            : "Already in review queue"
+          : "No duplicate found"
+      );
+
+      const notes = [
+        ...(event.eligibilityReasons || []),
+        ...(event.missingInformation || [])
+      ];
+
+      setText("import-notes", [...new Set(notes)].join("; ") || "None");
+
+      const isPast = !event.date ||
+        event.date < new Intl.DateTimeFormat("en-CA", {
+          timeZone: "America/Los_Angeles",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).format(new Date());
+
+      const canSave =
+        !isDuplicate &&
+        !isPast &&
+        event.status !== "canceled" &&
+        event.status !== "postponed" &&
+        ["eligible", "needs_review"].includes(event.eligibility);
+
+      extractedEventUrl = canSave ? event.registrationUrl : null;
+      saveButton.disabled = !canSave;
+
+      saveButton.textContent = "Add to Review Queue";
+      preview.hidden = false;
+
+    }
+    
+    document.getElementById("save-import-btn")
+      .addEventListener("click", async () => {
+        const button = document.getElementById("save-import-btn");
+
+        if (!extractedEventUrl) return;
+
+        button.disabled = true;
+        extractionStatus.textContent = "Adding event to review queue...";
+
+        try {
+          const user = auth.currentUser;
+
+          if (!user) {
+            throw new Error("Please sign in first.");
+          }
+
+          const token = await user.getIdToken();
+
+          const response = await fetch("/api/save-import", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+              url: extractedEventUrl
+            })
+          });
+
+          const result = await response.json();
+
+          if (!response.ok) {
+            throw new Error(result.error || "Unable to save event.");
+          }
+
+          extractionStatus.textContent =
+            result.message || "Event added to review queue.";
+
+          extractedEventUrl = null;
+          button.textContent = "Added to Review Queue";
+
+          // Refresh the existing staging list.
+          await loadStagedEvents();
+
+        } catch (error) {
+          console.error("Save imported event error:", error);
+          extractionStatus.textContent = error.message;
+
+          // Leave disabled until the event is extracted again.
+        }
+      });
+
+
 
     const reviewTab = document.getElementById("review-tab");
     const manageTab = document.getElementById("manage-tab");
@@ -546,12 +819,49 @@ function normalizeAddress(address) {
           }
         });
 
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "btn btn-reject";
+        deleteButton.textContent = "Delete Event";
+        deleteButton.style.marginTop = "10px";
+
+        deleteButton.addEventListener("click", async () => {
+          const confirmed = confirm(
+            `Permanently delete "${event.title}"?\n\n` +
+            "This will remove the event from the published database. " +
+            "This action cannot be undone."
+          );
+
+          if (!confirmed) return;
+
+          deleteButton.disabled = true;
+          message.textContent = "Deleting event...";
+
+          try {
+            await deleteDoc(doc(db, "events", event.id));
+
+            // Remove the deleted event from the current list.
+            publishedEvents = publishedEvents.filter(
+              item => item.id !== event.id
+            );
+
+            renderPublishedEvents();
+
+          } catch (error) {
+            console.error("Error deleting event:", error);
+            message.textContent = "Delete failed: " + error.message;
+            deleteButton.disabled = false;
+          }
+        });
+
+
         card.append(
           title,
           date,
           statusLabel,
           detailsLabel,
           saveButton,
+          deleteButton,
           message
         );
 
@@ -711,7 +1021,17 @@ function normalizeAddress(address) {
               }
             </div>
           `).join("")}
-            <p>🍕 <strong>Food:</strong> ${item.food || "Unspecified"} ${item.food === "Unspecified" ? '<span class="badge badge-warn">❓ Check link</span>' : ''}</p>
+            <div class="food-review-row" style="margin:12px 0;">
+              <label>
+                🍕 <strong>Food:</strong>
+                <select class="event-food-select">
+                  <option value="Unspecified">Unspecified</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </label>
+              <span class="food-review-status"></span>
+            </div>
             <div class="registration-review-row" style="margin-top:12px;">
               <label>
                 🔗 <strong>Event Registration URL:</strong>
@@ -752,6 +1072,25 @@ function normalizeAddress(address) {
               <button class="btn btn-reject" onclick="rejectEvent('${id}', '${(item.title || "").replace(/'/g, "\\'")}')">Reject</button>
             </div>
           `;
+          const foodSelect = card.querySelector(".event-food-select");
+          const foodStatus = card.querySelector(".food-review-status");
+
+          foodSelect.value = ["Yes", "No"].includes(item.food)
+            ? item.food
+            : "Unspecified";
+
+          function updateFoodStatus() {
+            foodStatus.textContent =
+              foodSelect.value === "Yes"
+                ? "✓ Food provided"
+                : "✗ No confirmed food";
+
+            foodStatus.style.color =
+              foodSelect.value === "Yes" ? "#28a745" : "#dc3545";
+          }
+
+          foodSelect.addEventListener("change", updateFoodStatus);
+          updateFoodStatus();
 
           const registrationInput =
             card.querySelector(".event-registration-url");
@@ -971,7 +1310,7 @@ function normalizeAddress(address) {
 
             approveButton.title = readyToApprove
               ? ""
-              : "Complete host and location review first";
+              : "Complete host, location, and registration review first";
           }
 
           updateApproveButton();
@@ -1072,6 +1411,9 @@ function normalizeAddress(address) {
               locationInput.value = locationMatch.name;
               locationInput.dataset.locationId = locationMatch.id;
             }
+
+            // Recheck approval after the automatic location match is assigned.
+            updateApproveButton();
 
             const detailsInput = card.querySelector(".event-location-details");
 
@@ -1382,6 +1724,42 @@ window.approveEvent = async (id) => {
 
     // Preserve event-specific room and directions.
     data.locationDetails = locationDetails;
+
+    // Save the food choice made during staging review.
+    data.food =
+      card.querySelector(".event-food-select")?.value ||
+      "Unspecified";
+
+    // Preserve the reviewed registration URL in both fields.
+    const reviewedRegistrationUrl = card
+      .querySelector(".event-registration-url")
+      ?.value.trim();
+
+    if (!reviewedRegistrationUrl) {
+      alert("A registration URL is required.");
+      return;
+    }
+
+    try {
+      const url = new URL(reviewedRegistrationUrl);
+
+      if (!["https:", "http:"].includes(url.protocol)) {
+        throw new Error("Unsupported protocol");
+      }
+
+      // Remove referral parameters from Meetup links.
+      if (url.hostname === "www.meetup.com") {
+        url.search = "";
+        url.hash = "";
+      }
+
+      data.registrationUrl = url.toString();
+      data.link = url.toString();
+
+    } catch {
+      alert("Please enter a valid registration URL.");
+      return;
+    }  
 
     // Prepare the approved event
     delete data.is_new_host;
