@@ -44,8 +44,15 @@ Promise.all([
 
   getDocs(collection(db, "events")).then((snapshot) =>
     snapshot.docs.map((doc) => doc.data())
+  ),
+
+  getDocs(collection(db, "locations")).then((snapshot) =>
+    snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data()
+    }))
   )
-]).then(([hostsData, events]) => {
+]).then(([hostsData, events, locationData]) => {
   console.log("Hosts Data:", hostsData);
   console.log("Events Data:", events);
   const eventList = document.getElementById("event-list");
@@ -60,7 +67,7 @@ Promise.all([
     eventList.appendChild(thisWeekHeader);
 
     thisWeekEvents.forEach(event => {
-      createAndAppendEventItem(event, hostsData, eventList);
+      createAndAppendEventItem(event, hostsData, eventList, locationData);
     });
   }
 
@@ -71,7 +78,7 @@ Promise.all([
     eventList.appendChild(nextWeekHeader);
 
     nextWeekEvents.forEach(event => {
-      createAndAppendEventItem(event, hostsData, eventList);
+      createAndAppendEventItem(event, hostsData, eventList, locationData);
     });
   }
 
@@ -80,7 +87,7 @@ Promise.all([
     const header = document.createElement("h2");
     header.textContent = `Future Events`;
     eventList.appendChild(header);
-    futureEvents.forEach(event => {createAndAppendEventItem(event, hostsData, eventList);});
+    futureEvents.forEach(event => {createAndAppendEventItem(event, hostsData, eventList, locationData);});
   }
 
   // Header to separate upcoming and past events
@@ -93,7 +100,7 @@ Promise.all([
     const header = document.createElement("h2");
     header.textContent = `Past Events`;
     eventList.appendChild(header);
-    pastEvents.forEach(event => createAndAppendEventItem(event, hostsData, eventList));
+    pastEvents.forEach(event => createAndAppendEventItem(event, hostsData, eventList, locationData));
   }
   
 }).catch((error) => {
@@ -153,6 +160,24 @@ function createAndAppendEventItem(event, hostsData, eventList) {
   const locationName = typeof event.location === "string"
     ? event.location
     : event.location?.displayName || "TBD";
+
+  // Find the venue's saved street address.
+  const savedLocation = locationsData.find(
+    location => location.id === event.location?.id
+  );
+
+  const address = savedLocation?.address || "";
+
+  const hasLocation =
+    locationName.trim().toUpperCase() !== "TBD" &&
+    locationName.trim() !== "";
+
+  const mapsQuery = address ||
+    `${locationName}, Seattle, WA`;
+
+  const mapsUrl = hasLocation
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`
+    : null;
 
   const isCanceled = event.status === "canceled";
 
