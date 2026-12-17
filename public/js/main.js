@@ -52,7 +52,7 @@ Promise.all([
       ...doc.data()
     }))
   )
-]).then(([hostsData, events, locationData]) => {
+]).then(([hostsData, events, locationsData]) => {
   console.log("Hosts Data:", hostsData);
   console.log("Events Data:", events);
   const eventList = document.getElementById("event-list");
@@ -67,7 +67,7 @@ Promise.all([
     eventList.appendChild(thisWeekHeader);
 
     thisWeekEvents.forEach(event => {
-      createAndAppendEventItem(event, hostsData, eventList, locationData);
+      createAndAppendEventItem(event, hostsData, eventList, locationsData);
     });
   }
 
@@ -78,7 +78,7 @@ Promise.all([
     eventList.appendChild(nextWeekHeader);
 
     nextWeekEvents.forEach(event => {
-      createAndAppendEventItem(event, hostsData, eventList, locationData);
+      createAndAppendEventItem(event, hostsData, eventList, locationsData);
     });
   }
 
@@ -87,7 +87,7 @@ Promise.all([
     const header = document.createElement("h2");
     header.textContent = `Future Events`;
     eventList.appendChild(header);
-    futureEvents.forEach(event => {createAndAppendEventItem(event, hostsData, eventList, locationData);});
+    futureEvents.forEach(event => {createAndAppendEventItem(event, hostsData, eventList, locationsData);});
   }
 
   // Header to separate upcoming and past events
@@ -100,7 +100,7 @@ Promise.all([
     const header = document.createElement("h2");
     header.textContent = `Past Events`;
     eventList.appendChild(header);
-    pastEvents.forEach(event => createAndAppendEventItem(event, hostsData, eventList, locationData));
+    pastEvents.forEach(event => createAndAppendEventItem(event, hostsData, eventList, locationsData));
   }
   
 }).catch((error) => {
@@ -120,7 +120,7 @@ function escapeHtml(value) {
 }
 
 // Gets called once for upcoming events and then again for past events
-function createAndAppendEventItem(event, hostsData, eventList) {
+function createAndAppendEventItem(event, hostsData, eventList, locationsData) {
   const hostImages = (event.hosts || []).map((eventHost) => {
     // Support both old string names and new host objects
     const hostName = typeof eventHost === "string"
@@ -208,7 +208,14 @@ function createAndAppendEventItem(event, hostsData, eventList) {
       <div>⏰ ${formattedStartTime} - ${formattedEndTime}</div>
 
       <div class="event-location">
-        📍 <em>${escapeHtml(locationName)}</em>
+          📍 ${mapsUrl ? `
+          <a href="${escapeHtml(mapsUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="location-link">
+            <em>${escapeHtml(locationName)}</em>
+          </a>
+        ` : `<em>${escapeHtml(locationName)}</em>`}
       </div>
 
       ${locationDetails ? `
