@@ -14,9 +14,14 @@ export async function readEventPage(url) {
     parsedUrl.hostname === "gdg.community.dev" &&
     /^\/events\/details\/[^/]+\/?$/.test(parsedUrl.pathname);
 
+  const isLumaEvent =
+    ["luma.com", "www.luma.com", "lu.ma"].includes(parsedUrl.hostname) &&
+    /^\/[^/]+\/?$/.test(parsedUrl.pathname);
+
+
   if (
     parsedUrl.protocol !== "https:" ||
-    (!isMeetupEvent && !isGdgEvent)
+    (!isMeetupEvent && !isGdgEvent && !isLumaEvent)
   ) {
     throw new Error("Unsupported event page URL");
   }
@@ -38,7 +43,14 @@ for (let step = 0; step < 5; step++) {
     current.hostname === "gdg.community.dev" &&
     /^\/events\/details\/[^/]+\/?$/.test(current.pathname);
 
-  if (!allowedMeetup && !allowedGdg) {
+  const allowedLuma =
+    current.protocol === "https:" &&
+    !current.username &&
+    !current.password &&
+    ["luma.com", "www.luma.com", "lu.ma"].includes(current.hostname) &&
+    /^\/[^/]+\/?$/.test(current.pathname);
+
+  if (!allowedMeetup && !allowedGdg && !allowedLuma) {
     throw new Error("Unsafe event page redirect");
   }
 

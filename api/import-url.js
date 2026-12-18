@@ -192,15 +192,20 @@ export default async function handler(req, res) {
     const gdg =
       url.hostname === "gdg.community.dev" &&
       /^\/events\/details\/[^/]+\/?$/.test(url.pathname);
+    
+    const luma =
+      ["luma.com", "www.luma.com", "lu.ma"].includes(url.hostname) &&
+      /^\/[^/]+\/?$/.test(url.pathname);
+
 
     if (
       url.protocol !== "https:" ||
       url.username ||
       url.password ||
-      (!meetup && !gdg)
+      (!meetup && !gdg && !luma)
     ) {
       return res.status(400).json({
-        error: "Only Meetup and GDG event pages are supported so far"
+        error: "Only Meetup, GDG, and Luma event pages are supported so far"
       });
     }
 
