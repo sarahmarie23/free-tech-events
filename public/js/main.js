@@ -172,12 +172,40 @@ function createAndAppendEventItem(event, hostsData, eventList, locationsData) {
     locationName.trim().toUpperCase() !== "TBD" &&
     locationName.trim() !== "";
 
-  const mapsQuery = address ||
-    `${locationName}, Seattle, WA`;
+  const city = event.city || "";
+  const state = event.state || "";
 
-  const mapsUrl = hasLocation
+  const cityLocation =
+    [city, state].filter(Boolean).join(", ") || "Location TBD";
+
+  const locationVisibility = event.locationVisibility || "public";
+
+  const isPublic = locationVisibility === "public";
+  const isUndisclosed = locationVisibility === "undisclosed";
+  const isRestricted =
+    locationVisibility === "registration_required" || isUndisclosed;
+
+  const mapsQuery = address ||
+    [locationName, city, state].filter(Boolean).join(", ");
+
+  const mapsUrl = hasLocation && isPublic && mapsQuery
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`
     : null;
+
+  const displayedLocation = isUndisclosed
+    ? cityLocation
+    : locationName !== "TBD"
+      ? locationName
+      : cityLocation;
+
+  const locationNote =
+    locationVisibility === "registration_required"
+      ? "Register to confirm the exact address"
+      : isUndisclosed
+        ? "Register for location"
+        : locationVisibility === "unknown"
+          ? "Location not yet verified"
+          : "";
 
   const isCanceled = event.status === "canceled";
 
@@ -208,17 +236,23 @@ function createAndAppendEventItem(event, hostsData, eventList, locationsData) {
       <div>⏰ ${formattedStartTime} - ${formattedEndTime}</div>
 
       <div class="event-location">
-          📍 ${mapsUrl ? `
+        📍 ${mapsUrl ? `
           <a href="${escapeHtml(mapsUrl)}"
             target="_blank"
             rel="noopener noreferrer"
             class="location-link">
-            <em>${escapeHtml(locationName)}</em>
+            <em>${escapeHtml(displayedLocation)}</em>
           </a>
-        ` : `<em>${escapeHtml(locationName)}</em>`}
+        ` : `<em>${escapeHtml(displayedLocation)}</em>`}
       </div>
 
-      ${locationDetails ? `
+      ${locationNote ? `
+        <div class="location-note">
+          ${escapeHtml(locationNote)}
+        </div>
+      ` : ""}
+
+      ${locationDetails && !isRestricted && isPublic ? `
         <div class="location-details">
           ${escapeHtml(locationDetails)}
         </div>

@@ -990,6 +990,26 @@ function normalizeAddress(address) {
               >
             </label>
 
+            <label style="display:block; margin-top:12px;">
+              Location visibility:
+              <select class="event-location-visibility"
+                      style="display:block; width:100%; padding:8px;">
+                <option value="unknown" selected>
+                  Not verified yet
+                </option>
+                <option value="public">
+                  Public address — show Google Maps link
+                </option>
+                <option value="registration_required">
+                  Venue known — register for exact address
+                </option>
+                <option value="undisclosed">
+                  Venue and address undisclosed
+                </option>
+              </select>
+            </label>
+
+
           </div>
 
           <p>👤 <strong>Hosts:</strong></p>
@@ -1731,6 +1751,11 @@ window.approveEvent = async (id) => {
 
     // Preserve event-specific room and directions.
     data.locationDetails = locationDetails;
+
+    data.locationVisibility =
+      card.querySelector(".event-location-visibility")?.value
+      || "unknown";
+
 
     // Save the food choice made during staging review.
     data.food =
