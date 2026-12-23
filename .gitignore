@@ -8,3 +8,14 @@ service-account.json
 
 # Local backups
 /admin-backup.html
+
+# Private email test data
+*.eml
+*.msg
+tests/fixtures/private/
+freetechevents-email-filter/fixtures/private/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
