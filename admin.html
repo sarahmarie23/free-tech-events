@@ -19,7 +19,7 @@
     .btn-logout { background-color: #6c757d; color: white; padding: 6px 12px; font-size: 12px; }
     .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
   </style>
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/public/css/style.css">
 </head>
 <body>
 
@@ -123,6 +123,10 @@
       <button id="manage-tab" class="btn">
         Manage Events
       </button>
+
+      <button id="hosts-tab" class="btn">
+        Manage Hosts
+      </button>
     </div>
 
     <section id="review-section">
@@ -149,6 +153,30 @@
       </div>
     </section>
 
+    <section id="hosts-section" class="hidden">
+      <div class="card">
+        <h3>Manage Hosts</h3>
+        <p>
+          Search for a host to manage its name,
+          aliases, and image.
+        </p>
+
+        <input
+          id="host-management-search"
+          type="search"
+          placeholder="Search host name or alias..."
+          style="width:100%; padding:10px; box-sizing:border-box;"
+        >
+
+        <label style="display:block; margin-top:12px;">
+          <input type="checkbox" id="missing-host-images">
+          Show only hosts missing images
+        </label>
+      </div>
+
+      <div id="host-management-list"></div>
+    </section>
+
   </div>
 
   <!-- Firebase Modular SDKs -->
@@ -169,7 +197,10 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
+    const hostManagement = initializeHostManagement({ db, auth });
 
+    import { initializeHostManagement }
+      from "/js/admin/hosts.js";
 
     const API_BASE_URL =
       ["localhost", "127.0.0.1"].includes(window.location.hostname)
@@ -418,12 +449,13 @@
     reviewTab.addEventListener("click", () => {
       reviewSection.classList.remove("hidden");
       manageSection.classList.add("hidden");
+      hostManagement.hostsSection.classList.add("hidden");
     });
 
     manageTab.addEventListener("click", async () => {
       reviewSection.classList.add("hidden");
       manageSection.classList.remove("hidden");
-
+      hostManagement.hostsSection.classList.add("hidden");
       await loadPublishedEvents();
     });
 
